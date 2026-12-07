@@ -1,0 +1,15 @@
+-- I3 · Tres eventos USGS y sus filas reales en el cruce corregido.
+USGS = { id_sismo:number, id_fuente:number, id_externo:string, fecha_hora_utc:string, magnitud:number, tipo_magnitud:string, lugar:string
+  336674, 2, us2000ahv0, '2017-09-08 04:49:19.18+00', 8.2, mww, '2017 Tehuantepec, Mexico Earthquake'
+  315513, 2, iscgem914271, '1907-10-16 13:57:22.76+00', 7.44, mw, '69 km SSW of La Libertad, Mexico'
+  340232, 2, us7000t1bu, '2026-07-17 14:48:39.881+00', 7.3, mww, '60 km WSW of Puerto Madero, Mexico'
+}
+Cruces = { id_sismo_usgs:number, variante:string, resultado:string
+  336674, corregida, ambas
+  315513, corregida, solo_usgs
+  340232, corregida, fuera_de_cobertura
+}
+USGS6 = sigma id_fuente=2 and magnitud>=6 (USGS)
+J = USGS6 left join id_sismo=id_sismo_usgs and variante='corregida' (Cruces)
+Q = pi id_externo, fecha_hora_utc, magnitud, tipo_magnitud, lugar, resultado (J)
+tau magnitud desc, fecha_hora_utc asc (Q)

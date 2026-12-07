@@ -1,0 +1,13 @@
+Captura local: 2026-12-04 17:09:01 -06:00
+
+docker compose ps --all
+
+NAME                 IMAGE                  COMMAND                  SERVICE    CREATED          STATUS                      PORTS
+fa-sismos-db         postgres:16.4-alpine   "docker-entrypoint.s…"   db         26 seconds ago   Up 23 seconds (healthy)     0.0.0.0:5441->5432/tcp, [::]:5441->5432/tcp
+fa-sismos-etl        fa-sismos-app          "python etl.py"          etl        25 seconds ago   Exited (0) 16 seconds ago
+fa-sismos-original   fa-sismos-original     "docker-php-entrypoi…"   original   25 seconds ago   Up 16 seconds               0.0.0.0:8094->80/tcp, [::]:8094->80/tcp
+fa-sismos-web        fa-sismos-app          "gunicorn --bind 0.0…"   web        25 seconds ago   Up 16 seconds               0.0.0.0:8091->8000/tcp, [::]:8091->8000/tcp
+
+docker compose logs --no-color --tail=20 etl
+
+fa-sismos-etl  | 17:08:44 INFO    La base ya tiene una carga exitosa con estos parámetros; no se repite. Usa FORZAR_ETL=1 para recargar.
