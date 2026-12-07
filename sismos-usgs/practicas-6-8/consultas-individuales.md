@@ -53,4 +53,4 @@ The left outer join preserves a USGS event when no corresponding corrected cross
 
 The full SQL statements in `consultas-individuales.sql` were run against the local `sismos_dw`; the complete output is in `evidencia/resultados-individuales.txt` (27 rows for I1, 11 for I2, 464 for I3). The scripts in `relax/i1.relax`, `relax/i2.relax`, and `relax/i3.relax` use small real samples selected by `id_cruce` or event ID to keep the RelaX trees readable. Their outputs are in `evidencia/resultados-relax.txt` and are intentionally labeled as sample results; they are not the full SQL result sets.
 
-The RelaX expressions have been executed. The three PNG captures requested by the assignment are still not saved in `evidencia/`; no screenshot is fabricated or presented as a repository file.
+The RelaX expressions have been executed. The three PNG captures requested by the assignment are included in `evidencia/` as `i1-relax.png`, `i2-relax.png`, and `i3-relax.png`. Their sample outputs are transcribed in `evidencia/resultados-relax.txt`; the complete SQL result sets are preserved separately in `evidencia/resultados-individuales.txt`.

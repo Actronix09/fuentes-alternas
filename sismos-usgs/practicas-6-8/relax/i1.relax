@@ -1,8 +1,6 @@
 -- I1 · Subconjunto real de 20 filas de dw.v_pares.
 -- id_cruce conserva la identidad de las tuplas antes de γ.
-Muestra = {
-  id_cruce:number, anio:number, rango_magnitud:string,
-  delta_profundidad_km:number, variante:string, independiente:boolean
+Muestra = { id_cruce:number, anio:number, rango_magnitud:string, delta_profundidad_km:number, variante:string, independiente:boolean
   71092, 2010, 'M 4.0 – 4.4', 0, corregida, true
   71093, 2010, 'M 4.0 – 4.4', 12.600000000000001, corregida, true
   71095, 2010, 'M 4.0 – 4.4', 3, corregida, true

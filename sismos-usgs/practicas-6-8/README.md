@@ -25,9 +25,10 @@ The local database was already loaded. On 2026-12-04, the database was healthy, 
 
 The three system queries returned 4, 6, and 15 rows. The full additional SQL queries returned 27, 11, and 464 rows. The RelaX expressions execute on subsets of 20, 20, and 3 real rows; their sample outputs are not the complete query outputs.
 
+The three RelaX screenshots are included in `evidencia/` as `i1-relax.png`, `i2-relax.png`, and `i3-relax.png`. Their sample outputs are also recorded in `evidencia/resultados-relax.txt`.
+
 Still required before the team hand-in:
 
-- Save one authentic RelaX screenshot per query under `evidencia/`. The expressions have been executed, but the PNG files are not present in this folder yet.
-- Have a different team member clone a clean copy, run the repository command, and record the actual date and commit identifier in the team README. This peer verification has not been performed or claimed here.
+- Have a different team member clone a clean copy, run the repository command, and record the actual test date and tested commit SHA in this README. This peer verification has not been performed or claimed here.
 
 This task branch contains only Sismos practice material. No changes were made to Comandas, Agua CDMX, or Obras.
