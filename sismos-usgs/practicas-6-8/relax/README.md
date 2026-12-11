@@ -1,5 +1,5 @@
-# RelaX scripts - Sismos
+# Scripts de RelaX · Sismos
 
-The three `.relax` files use syntax accepted by [RelaX](https://dbis-uibk.github.io/relax/calc). Their inline relations contain subsets extracted from the local DW: I1 and I2 use 20 real `id_cruce` rows from `dw.v_pares`; I3 uses three USGS events and their corrected cross-match rows. Timestamps are strings so the full UTC value is preserved.
+Los tres archivos `.relax` usan sintaxis compatible con [RelaX](https://dbis-uibk.github.io/relax/calc). Sus relaciones en línea contienen subconjuntos extraídos del DW local: I1 e I2 usan 20 filas reales de `id_cruce` en `dw.v_pares`; I3 usa tres sismos del USGS y sus filas de cruce corregidas. Las marcas de tiempo se representan como cadenas para conservar el valor UTC completo.
 
-Open RelaX, paste one file, and run it with `Ctrl+Enter`. These counts and averages describe only the sample. The full SQL queries and local database output remain in `../consultas-individuales.sql` and `../evidencia/resultados-individuales.txt`; do not compare the sample result as if it were the full query result.
+Abre RelaX, pega uno de los archivos y ejecútalo con `Ctrl+Enter`. Los conteos y promedios describen solo la muestra. Las consultas SQL completas y la salida de la base local están en `../consultas-individuales.sql` y `../evidencia/resultados-individuales.txt`; no compares el resultado de muestra como si fuera el resultado de toda la consulta.

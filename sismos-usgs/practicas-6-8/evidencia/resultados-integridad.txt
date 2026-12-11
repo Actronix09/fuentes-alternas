@@ -1,0 +1,64 @@
+Auditoria de integridad del DW original de Sismos
+Fecha: 2026-12-11
+Rama: practica6-8
+Contenedor: fa-sismos-db (PostgreSQL 16.4)
+Base: sismos_dw
+Comando ejecutado:
+Get-Content -Raw .\practicas-6-8\integridad-almacen.sql | docker compose -f C:\Users\sami-dev\.codex\worktrees\fuentes-sismos-practicas\fuentes-alternas\sismos-usgs\compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 --pset pager=off -U sismos -d sismos_dw
+
+Salida real de PostgreSQL:
+Pager usage is off.
+Conteos del almacen original
+            tabla            | filas
+-----------------------------+--------
+ dim_economia                |     32
+ dim_sismos                  | 319592
+ dim_tiempo                  | 319592
+ dim_zonas                   |     32
+ fact_impacto_sismos_imputed | 196576
+(5 rows)
+
+Referencias nulas y huerfanas
+             relacion             | referencias_nulas | huerfanas
+----------------------------------+-------------------+-----------
+ fact.id_economia -> dim_economia |                 0 |         0
+ fact.id_sismo -> dim_sismos      |                 0 |         0
+ fact.id_tiempo -> dim_tiempo     |                 0 |         0
+ fact.id_zonas -> dim_zonas       |                 0 |         0
+(4 rows)
+
+Grupos con valores repetidos en claves candidatas y grano del hecho
+                       clave                       | grupos | filas_extra
+---------------------------------------------------+--------+-------------
+ dim_economia.nombre_entidad                       |      0 |           0
+ dim_tiempo.fecha (repeticion esperada por evento) |  11832 |      305051
+ dim_zonas.entidad                                 |      0 |           0
+ fact: combinacion de cuatro FK                    |      0 |           0
+(4 rows)
+
+Grano observado del hecho
+ hechos | id_sismo_igual_id_tiempo | sismos_distintos | tiempos_distintos | combinaciones_distintas
+--------+--------------------------+------------------+-------------------+-------------------------
+ 196576 |                   196576 |           196576 |            196576 |                  196576
+(1 row)
+
+Atributos con nulos: si no aparecen filas, todos tienen cero
+ tabla | campo | nulos
+-------+-------+-------
+(0 rows)
+
+Pruebas de dominio sobre una copia temporal; se revierte al terminar
+BEGIN
+CREATE TABLE
+INSERT 0 319592
+ALTER TABLE
+     prueba     | resultado
+----------------+-----------
+ filas copiadas |    319592
+(1 row)
+
+DO
+NOTICE:  OK: mes 13 rechazado por ck_prueba_mes
+NOTICE:  OK: dia 32 rechazado por ck_prueba_dia
+NOTICE:  OK: trimestre 5 rechazado por ck_prueba_trimestre
+ROLLBACK

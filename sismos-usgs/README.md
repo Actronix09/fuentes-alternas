@@ -1,80 +1,80 @@
-# Sismos: validación del catálogo SSN con USGS ComCat en el DW original
+# Sismos: validating the SSN catalog against USGS ComCat in the original data warehouse
 
-## Ejecutar
+## Run
 
-En Windows, usar `iniciar-docker.ps1` desde la raíz; en Linux o macOS, `./iniciar.sh`. Abre http://127.0.0.1:8091 (tablero de validación) y http://127.0.0.1:8094 (interfaz original del artículo).
+On Windows, run `iniciar-docker.ps1` from the repository root; on Linux or macOS, run `./iniciar.sh`. Open http://127.0.0.1:8091 for the validation dashboard and http://127.0.0.1:8094 for the original paper interface.
 
-Alternativa completamente en Docker, desde esta carpeta:
+To run this system entirely in Docker from this directory:
 
 ```sh
 docker compose up -d --build
 docker compose logs -f etl
 ```
 
-La web y la interfaz original esperan a que el ETL termine correctamente. Los esquemas `etl`, `staging` y `dw` se inicializan al crear el volumen. El esquema original `public` se carga una sola vez con los scripts SQL del proyecto original. Para volver a cargar todo se usa `FORZAR_ETL=1 docker compose up etl`. Las versiones originales están documentadas en `../PROCEDENCIA_ORIGINALES.md`.
+The web app and original interface wait for the ETL to finish successfully. The `etl`, `staging`, and `dw` schemas are initialized when the volume is created. The original `public` schema is loaded once from the original project's SQL scripts. To reload everything, run `FORZAR_ETL=1 docker compose up etl`. Original versions are documented in [`../PROCEDENCIA_ORIGINALES.md`](../PROCEDENCIA_ORIGINALES.md).
 
-## Recorrido de los datos
+## Data flow
 
 ```mermaid
 flowchart LR
-  A[USGS ComCat: API FDSN] --> B[Validación en Python]
-  S[DW del paper: SQL del SSN] --> B
+  A[USGS ComCat: FDSN API] --> B[Python validation]
+  S[Paper DW: SSN SQL] --> B
   B --> C[staging]
-  C --> D[dw: emparejamiento SSN ↔ USGS]
-  S --> O[public: DW original]
+  C --> D[dw: SSN ↔ USGS cross-match]
+  S --> O[public: original DW]
   D --> E[public.fact_cruce_usgs]
   O --> E
-  D --> G[API y tablero de validación]
-  E --> H[Frontend PHP original conectado]
+  D --> G[API and validation dashboard]
+  E --> H[Connected original PHP frontend]
 ```
 
-El DW original se conserva con sus claves: `dim_sismos`, `dim_tiempo`, `dim_zonas`, `dim_economia` y `fact_impacto_sismos_imputed`. El nuevo hecho `public.fact_cruce_usgs` se enlaza con claves foráneas a `public.dim_sismos` y a `public.dim_tiempo`. En el modelo original cada sismo tiene su propio registro de tiempo (`id_tiempo = id_sismo`). `public.dim_fuente_sismo` registra las dos fuentes con su cita y su DOI.
+The original DW retains its keys: `dim_sismos`, `dim_tiempo`, `dim_zonas`, `dim_economia`, and `fact_impacto_sismos_imputed`. The new `public.fact_cruce_usgs` fact references `public.dim_sismos` and `public.dim_tiempo` through foreign keys. In the original model, each earthquake has its own time row (`id_tiempo = id_sismo`). `public.dim_fuente_sismo` records both sources with their citations and DOI.
 
-El emparejamiento se calcula en `dw` (función `dw.fn_emparejar`) y se repite para dos variantes de fecha:
+The match is calculated in `dw` by `dw.fn_emparejar` and is stored with two date variants:
 
-- `corregida`: el instante UTC reconstruido. Es la que se usa en el análisis.
-- `dw_original`: la marca de tiempo tal como viene en el DW del paper. Se conserva como diagnóstico.
+- `corregida`: the reconstructed UTC instant used for analysis.
+- `dw_original`: the timestamp as stored in the paper's DW, retained for diagnosis.
 
-Un par requiere cercanía en tiempo (±30 s), en distancia (100 km) y en magnitud (|ΔM| ≤ 1). Antes de 1964 las tolerancias son ±120 s y 250 km, porque los catálogos históricos redondean. La asignación es uno a uno.
+A match requires close times (±30 seconds), distance (100 km), and magnitude (|ΔM| ≤ 1). Before 1964, the tolerances are ±120 seconds and 250 km because historical catalogs round their values. The assignment is one-to-one.
 
-Los sismos del USGS sin contraparte en el SSN quedan en `dw`. No se añaden filas inventadas a `public.dim_sismos`.
+USGS earthquakes without an SSN counterpart remain in `dw`. No rows are fabricated in `public.dim_sismos`.
 
-## Interfaz original conectada
+## Connected original interface
 
-El servicio `original` sirve el frontend PHP del artículo, con PHP 8.2 y Apache, sobre la misma base. Los cambios están marcados con el comentario `fuentes-alternas`:
+The `original` service runs the paper's PHP frontend with PHP 8.2 and Apache against the same database. Local changes are marked with the `fuentes-alternas` comment:
 
-- `config_local.php` lee las credenciales del entorno. Las páginas originales tenían credenciales fijas y distintas entre sí, incluso `localhost` en `datos_sismicos.php`.
-- Los enlaces de navegación apuntaban a páginas que no existen en el repositorio (`mexico.php`, `poblacion.php`, `riesgo.php` y `resultado_final.php`). Ahora llevan a `vista.html`, `std2.php` y `std.php`, y el último se retiró.
-- `sismos.php` y `datos_sismicos.php` muestran en cada sismo si ComCat lo confirma, con su magnitud y la distancia entre epicentros. `sismos.php` también suma los confirmados del mapa.
-- `index.php` redirige al menú `vista.html`, y `validacion.php` abre el tablero de validación.
-- Los mapas económicos se empatan por nombre de entidad. `std3.php` buscaba la clave INEGI en `dim_economia.entidad`, que no la contiene (Aguascalientes = 5797), y quedaba vacío; `aeconomica.php` comparaba nombres sin acentos y dejaba fuera 9 estados, entre ellos la Ciudad de México. Además, `std3.php` colorea por cuantiles del indicador elegido (cuatro entidades por color), porque su escala fija de 10,000 a 1,000,000 dejaba casi todos los estados en el mismo rojo, `aeconomica.php` usa quintiles en lugar de cinco tramos iguales, que con la Ciudad de México muy por encima dejaban casi todo en el primer color, y formatea bien los números de la leyenda.
-- `sismos.php` y `sismo.php` usaban el mapa base de CARTO, que ahora exige una clave de API: en lugar del mapa devuelve teselas con la leyenda «API KEY REQUIRED». Se sustituyó por OpenStreetMap, que ya usan las demás páginas del original.
+- `config_local.php` reads credentials from the environment. The original pages had hard-coded, inconsistent credentials, including a `localhost` connection in `datos_sismicos.php`.
+- Navigation links pointed to pages absent from the repository (`mexico.php`, `poblacion.php`, `riesgo.php`, and `resultado_final.php`). They now point to `vista.html`, `std2.php`, and `std.php`; the last broken destination was removed.
+- `sismos.php` and `datos_sismicos.php` show whether ComCat confirms each earthquake, along with its magnitude and epicenter distance. `sismos.php` also counts confirmed events on the map.
+- `index.php` redirects to the `vista.html` menu, and `validacion.php` opens the validation dashboard.
+- Economic maps now match entities by name. `std3.php` looked up the INEGI key in `dim_economia.entidad`, which does not contain it (Aguascalientes = 5797), and returned no results. `aeconomica.php` compared names without accents and omitted nine states, including Mexico City. `std3.php` now colors by quantiles of the selected indicator (four entities per color), since its fixed 10,000–1,000,000 scale put almost every state in the same red range. `aeconomica.php` uses quintiles instead of five equal-width ranges, which previously left almost all states in the first color because Mexico City is far above the rest; it also formats legend values correctly.
+- `sismos.php` and `sismo.php` used CARTO basemaps, which now require an API key and display “API KEY REQUIRED” tiles. They now use OpenStreetMap, already used by other original pages.
 
-`/api/original` del tablero devuelve los conteos del DW original y del cruce integrado.
+The dashboard's `/api/original` endpoint returns counts from both the original DW and the integrated cross-match.
 
-## Fuentes
+## Sources
 
-U.S. Geological Survey. (2017). *Advanced National Seismic System (ANSS) Comprehensive Catalog* [Conjunto de datos]. U.S. Geological Survey. https://doi.org/10.5066/F7MS3QZH
+U.S. Geological Survey. (2017). *Advanced National Seismic System (ANSS) Comprehensive Catalog* [dataset]. U.S. Geological Survey. https://doi.org/10.5066/F7MS3QZH
 
-Villa Vargas, J. M., Hurtado Avilés, G., y Climent Hernández, J. A. (2026). Cuando México tiembla: la historia contada por los datos. *AZCATL Revista de Divulgación de la Ciencia, la Ingeniería y la Innovación, 4*(6), 28–33. https://doi.org/10.24275/AZC2026E1004
+Villa Vargas, J. M., Hurtado Avilés, G., & Climent Hernández, J. A. (2026). Cuando México tiembla: la historia contada por los datos. *AZCATL Revista de Divulgación de la Ciencia, la Ingeniería y la Innovación, 4*(6), 28–33. https://doi.org/10.24275/AZC2026E1004
 
-El USGS se consulta por la API FDSN (`https://earthquake.usgs.gov/fdsnws/event/1/`). Se usa el rectángulo de México del pipeline del paper, desde 1900 y con M ≥ 3.5. La descarga se divide en bloques que no superan el límite de 20,000 eventos por consulta. Los bloques cerrados se guardan en `datos/usgs/` y el año en curso se vuelve a descargar en cada carga.
+The USGS is queried through the FDSN API (`https://earthquake.usgs.gov/fdsnws/event/1/`). The pipeline uses the paper's Mexico bounding rectangle, starting in 1900, with M ≥ 3.5. Downloads are split into blocks of no more than 20,000 events per query. Closed year blocks are stored in `datos/usgs/`; the current year is downloaded again for each load.
 
-Los SQL del SSN se toman del commit `8569667` del repositorio original y se guardan en `datos/ssn/`. Sus SHA-256 están en `../evidencia/verificacion.json`.
+The SSN SQL files come from commit `8569667` of the original repository and are stored in `datos/ssn/`. Their SHA-256 hashes are in [`../evidencia/verificacion.json`](../evidencia/verificacion.json).
 
-## Resultado comprobado
+## Verified results
 
-- El DW original queda completo: 319,592 sismos, 319,592 registros de tiempo, 196,576 hechos de impacto, 32 zonas y 32 registros económicos.
-- Pasan la validación 315,497 sismos del SSN y 24,994 del USGS.
-- Con las fechas corregidas y las soluciones independientes, hay 7,884 pares. La distancia mediana entre epicentros es 19.2 km y ΔM = −0.12 ± 0.27.
-- `public.fact_cruce_usgs` integra 49,272 registros con la variante corregida y 48,159 con la original. Cada uno está enlazado a su sismo y a su tiempo originales.
+- The original DW is complete: 319,592 earthquakes, 319,592 time rows, 196,576 impact facts, 32 zones, and 32 economic records.
+- Validation includes 315,497 SSN earthquakes and 24,994 USGS earthquakes.
+- With corrected dates and independent solutions, there are 7,884 pairs. Median epicenter distance is 19.2 km and ΔM = −0.12 ± 0.27.
+- `public.fact_cruce_usgs` contains 49,272 records with the corrected variant and 48,159 with the original variant. Each record references its original earthquake and time rows.
 
-**Hallazgo.** El DW une la *fecha local* del SSN con la *hora UTC*. Los sismos ocurridos entre las ~18:00 y las 23:59, hora del centro, quedan con un día de menos: son 74,927 (23.7 %). Por ejemplo, el M8.2 de Tehuantepec aparece el 7 de septiembre de 2017; ocurrió el 8 a las 04:49 UTC, y ComCat lo confirma como `us2000ahv0` a 36.4 km. Con la fecha corregida, la parte de los sismos M ≥ 4.5 del SSN que confirma el USGS sube de 64.2 % a 83.5 %, contando todas las soluciones de ComCat.
+**Finding.** The DW combines the SSN's *local date* with *UTC time*. Earthquakes occurring from about 18:00 through 23:59 Mexico City time are assigned a date one day too early: 74,927 events (23.7%). For example, the M8.2 Tehuantepec earthquake appears on September 7, 2017, but occurred on September 8 at 04:49 UTC. ComCat confirms it as `us2000ahv0`, 36.4 km away. With the corrected date, the share of SSN earthquakes M ≥ 4.5 confirmed by USGS rises from 64.2% to 83.5%, counting all ComCat solutions.
 
-## Límites
+## Limitations
 
-- ComCat también republica soluciones del propio SSN: red `UNM`, Instituto de Geofísica de la UNAM. Esos pares coinciden casi por construcción. Por eso el tablero, por omisión, solo cuenta las soluciones calculadas por otras redes.
-- Un par indica que dos redes registraron el mismo evento. No valida por sí mismo la magnitud del SSN: las escalas difieren (Mw, mb, ML) y la diferencia se presenta según el tipo de magnitud.
-- El rectángulo incluye partes del sur de EE. UU., de Guatemala y del océano. Se usa el mismo filtro del paper, no polígonos oficiales.
-- El catálogo del SSN que se valida es la versión del DW del paper (hasta abril de 2025), no el catálogo vigente del SSN.
-- El mapa base y las bibliotecas del frontend requieren Internet. Las cifras salen de la base local.
+- ComCat also republishes solutions from the SSN itself: network `UNM`, operated by the Institute of Geophysics at UNAM. These pairs match almost by construction. By default, the dashboard counts only solutions calculated by other networks.
+- A pair means two networks recorded the same event. It does not by itself validate the SSN magnitude: scales differ (Mw, mb, ML), and differences are reported by magnitude type.
+- The bounding rectangle includes parts of the southern United States, Guatemala, and the ocean. It uses the paper's filter rather than official polygons.
+- The SSN catalog being validated is the paper's DW version (through April 2025), not the current SSN catalog.
+- The basemap and frontend libraries require Internet access. The figures come from the local database.

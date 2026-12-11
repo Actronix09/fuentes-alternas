@@ -1,16 +1,16 @@
-# Practice 7 · Algebra for existing Sismos system queries
+# Práctica 7 · Álgebra de las consultas existentes del sistema de Sismos
 
-The three queries are taken from `sismos-usgs/sql/consultas.sql` and the views in `sismos-usgs/db/03_vistas.sql`. The algebra is extended where SQL uses aggregates, conditional counts, `ORDER BY`, or `LIMIT`.
+Las tres consultas se toman de `sismos-usgs/sql/consultas.sql` y de las vistas en `sismos-usgs/db/03_vistas.sql`. El álgebra se amplía donde SQL usa agregados, conteos condicionales, `ORDER BY` o `LIMIT`.
 
-`σ` is selection, `π` projection, `⋈` join, `⟕` left outer join, `γ` grouping/aggregation, and `τ` ordering. The output sections below are from read-only `SELECT` statements against the existing local `sismos_dw` database on 2026-12-04. Full terminal output is preserved in `evidencia/resultados-sistema.txt`.
+`σ` es selección, `π` proyección, `⋈` reunión, `⟕` reunión externa izquierda, `γ` agrupación/agregación y `τ` ordenamiento. Los resultados provienen de sentencias `SELECT` de solo lectura ejecutadas contra la base local `sismos_dw` el 4 de diciembre de 2026. La salida completa está en `evidencia/resultados-sistema.txt`.
 
-## Query S1 · Counts by cross-match result
+## Consulta S1 · Conteo por resultado del cruce
 
-**Question.** How many events appear in both catalogs, and how many appear in only one source?
+**Pregunta.** ¿Cuántos eventos aparecen en ambos catálogos y cuántos aparecen en una sola fuente?
 
-**System SQL:** `SELECT * FROM dw.v_resumen_resultado ORDER BY eventos DESC;`
+**SQL del sistema:** `SELECT * FROM dw.v_resumen_resultado ORDER BY eventos DESC;`
 
-**Relational algebra:**
+**Álgebra relacional:**
 
 ```text
 F_c = σ variante = 'corregida' (dw.fact_cruce_sismo)
@@ -18,7 +18,7 @@ R1  = γ resultado; COUNT(id_cruce) → eventos (F_c)
 Q1  = τ eventos DESC (R1)
 ```
 
-**Result:**
+**Resultado:**
 
 | resultado | eventos |
 |---|---:|
@@ -27,7 +27,7 @@ Q1  = τ eventos DESC (R1)
 | solo_usgs | 5,851 |
 | fuera_de_cobertura | 654 |
 
-**Tree:**
+**Árbol:**
 
 ```text
 τ eventos DESC
@@ -36,15 +36,15 @@ Q1  = τ eventos DESC (R1)
         └── dw.fact_cruce_sismo
 ```
 
-**Expected high-cost operator.** `γ` over the corrected rows of `fact_cruce_sismo`, because it must read and group the fact records. This is a structural estimate, not an `EXPLAIN ANALYZE` measurement.
+**Operador de mayor costo esperado.** `γ` sobre las filas corregidas de `fact_cruce_sismo`, porque debe leer y agrupar los registros del hecho. Es una estimación estructural, no una medición.
 
-## Query S2 · Catalog coverage by magnitude range
+## Consulta S2 · Cobertura de los catálogos por rango de magnitud
 
-**Question.** How many matched pairs and single-source events are in each magnitude range, and what fraction of each catalog has a counterpart?
+**Pregunta.** ¿Cuántos pares y eventos de una sola fuente hay en cada rango de magnitud, y qué fracción de cada catálogo tiene una contraparte?
 
-**System SQL:** query 3 in `sismos-usgs/sql/consultas.sql`; it reads `dw.v_cobertura_rango` ordered by `id_rango`.
+**SQL del sistema:** consulta 3 de `sismos-usgs/sql/consultas.sql`; lee `dw.v_cobertura_rango` ordenada por `id_rango`.
 
-**Relational algebra:**
+**Álgebra relacional:**
 
 ```text
 F_c = σ variante = 'corregida' (dw.fact_cruce_sismo)
@@ -56,13 +56,13 @@ R2  = γ id_rango, etiqueta, mag_min;
 Q2  = π etiqueta, pares, solo_ssn, solo_usgs,
         100·pares / NULLIF(pares+solo_ssn,0)  → pct_ssn_confirmado_por_usgs,
         100·pares / NULLIF(pares+solo_usgs,0) → pct_usgs_encontrado_en_ssn (R2)
-     with pct_ssn_confirmado_por_usgs = NULL when mag_min < SSN minimum
+     con pct_ssn_confirmado_por_usgs = NULL cuando mag_min < mínimo del SSN
 Q2  = τ id_rango ASC (Q2)
 ```
 
-The outer join preserves all six magnitude ranges. Conditional counts and `NULLIF` summarize the equivalent SQL behavior.
+La reunión externa izquierda conserva los seis rangos de magnitud. Los conteos condicionales y `NULLIF` resumen el comportamiento equivalente de SQL.
 
-**Result:**
+**Resultado:**
 
 | Rango | Pares | Solo SSN | Solo USGS | SSN confirmado por USGS (%) | USGS encontrado en SSN (%) |
 |---|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ The outer join preserves all six magnitude ranges. Conditional counts and `NULLI
 | M 6.0–6.9 | 183 | 31 | 178 | 85.5 | 50.7 |
 | M ≥ 7.0 | 76 | 10 | 4 | 88.4 | 95.0 |
 
-**Tree:**
+**Árbol:**
 
 ```text
 τ id_rango
@@ -85,15 +85,15 @@ The outer join preserves all six magnitude ranges. Conditional counts and `NULLI
                 └── dw.fact_cruce_sismo
 ```
 
-**Expected high-cost operator.** The left join and conditional aggregation over the fact table. The range dimension has only six rows; the fact scan/grouping should dominate, subject to the real execution plan.
+**Operador de mayor costo esperado.** La reunión externa y la agregación condicional sobre la tabla de hechos. La dimensión de rangos tiene solo seis filas; el recorrido y agrupamiento del hecho deberían dominar, sujeto al plan real de ejecución.
 
-## Query S3 · SSN confirmation by state
+## Consulta S3 · Confirmación del SSN por estado
 
-**Question.** For SSN events of magnitude 4.5 or greater, which states have the most events confirmed by USGS?
+**Pregunta.** Para los sismos del SSN con magnitud 4.5 o mayor, ¿qué estados tienen más eventos confirmados por el USGS?
 
-**System SQL:** `SELECT * FROM dw.v_concordancia_estado ORDER BY sismos_ssn DESC LIMIT 15;`
+**SQL del sistema:** `SELECT * FROM dw.v_concordancia_estado ORDER BY sismos_ssn DESC LIMIT 15;`
 
-**Relational algebra:**
+**Álgebra relacional:**
 
 ```text
 J3 = dw.fact_cruce_sismo ⋈ id_sismo_ssn=id_sismo (dw.dim_sismo)
@@ -109,7 +109,7 @@ R3 = γ COALESCE(estado,'(sin estado / mar)');
 Q3 = τ sismos_ssn DESC (TOP 15 (R3))
 ```
 
-**Result:**
+**Resultado:**
 
 | Estado | Sismos SSN | Confirmados | Confirmados (%) | Distancia media (km) | Δ magnitud media |
 |---|---:|---:|---:|---:|---:|
@@ -129,7 +129,7 @@ Q3 = τ sismos_ssn DESC (TOP 15 (R3))
 | Durango | 3 | 1 | 33.3 | 51.8 | 0.00 |
 | Mexico | 3 | 1 | 33.3 | 41.4 | -0.17 |
 
-**Tree:**
+**Árbol:**
 
 ```text
 TOP 15 · τ sismos_ssn DESC
@@ -140,8 +140,8 @@ TOP 15 · τ sismos_ssn DESC
             └── dw.dim_sismo
 ```
 
-**Expected high-cost operator.** Reading the fact records, joining `dim_sismo`, and grouping by state. The final sort sees only the grouped state rows, so it should be cheaper than the earlier scan/join/grouping. This estimate is not an `EXPLAIN ANALYZE` measurement.
+**Operador de mayor costo esperado.** Leer los registros del hecho, unirlos con `dim_sismo` y agrupar por estado. El ordenamiento final trabaja con las filas ya agrupadas, así que debería costar menos que el recorrido, la reunión y la agregación anteriores. Esta estimación no es una medición con `EXPLAIN ANALYZE`.
 
-## Cost-estimate limitation
+## Límite de la estimación de costo
 
-The expressions and trees are derived from the SQL and view definitions in the repository. No measured query plan is claimed; that would require `EXPLAIN (ANALYZE, BUFFERS)` against the same loaded data.
+Las expresiones y los árboles se derivan del SQL y las vistas del repositorio. No se afirma haber medido el plan de ejecución; para hacerlo se necesitaría `EXPLAIN (ANALYZE, BUFFERS)` sobre los mismos datos cargados.

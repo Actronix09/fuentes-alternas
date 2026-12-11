@@ -1,56 +1,69 @@
-# Seismic Data Visualization System for Mexico
+# Sistema de visualización de datos sísmicos de México
 
-## Description
-This project is a seismic data visualization system designed to provide insights into seismic activity in Mexico. It utilizes a combination of PHP, JavaScript, Docker, and PostgreSQL to create an interactive platform for visualizing seismic data sourced from the Servicio Sismológico Nacional (SSN) and the Instituto Nacional de Estadística y Geografía (INEGI).
+> Traducción al español del README incluido con el proyecto original; se conservan el código, los créditos y la licencia.
 
-## Technologies Used
-- **PHP**: Server-side scripting language for web development.
-- **JavaScript**: Client-side scripting for interactive web features.
-- **Docker**: Containerization platform to streamline deployment and management of applications.
-- **PostgreSQL**: Open-source relational database for storing seismic data.
-- **SSN Data**: Data provided by the Servicio Sismológico Nacional.
-- **INEGI Data**: Statistical data provided by the Instituto Nacional de Estadística y Geografía.
+## Descripción
 
-## Installation
-To get started with this project, follow these instructions:
+Este proyecto es un sistema de visualización diseñado para facilitar el análisis de la actividad sísmica en México. Combina PHP, JavaScript, Docker y PostgreSQL para ofrecer una plataforma interactiva que visualiza datos sísmicos del Servicio Sismológico Nacional (SSN) y del Instituto Nacional de Estadística y Geografía (INEGI).
 
-1. Clone the repository:
+## Tecnologías utilizadas
+
+- **PHP**: lenguaje de programación del lado del servidor para desarrollo web.
+- **JavaScript**: código del lado del cliente para las funciones interactivas.
+- **Docker**: plataforma de contenedores que simplifica el despliegue y la administración de aplicaciones.
+- **PostgreSQL**: sistema gestor relacional de código abierto para almacenar los datos sísmicos.
+- **Datos del SSN**: información proporcionada por el Servicio Sismológico Nacional.
+- **Datos del INEGI**: estadísticas relacionadas con información geográfica y demográfica.
+
+## Instalación
+
+Para empezar, sigue estos pasos:
+
+1. Clona el repositorio:
+
    ```bash
    git clone https://github.com/gabrielhuav/DWSismos.git
    cd DWSismos
    ```
 
-2. Build and run the Docker containers:
+2. Construye e inicia los contenedores de Docker:
+
    ```bash
    docker-compose up -d
    ```
 
-3. Set up the PostgreSQL database:
-   - Ensure that PostgreSQL is running and properly configured.
-   - Create a database for the application.
+3. Configura la base de datos PostgreSQL:
+   - Asegúrate de que PostgreSQL esté activo y configurado correctamente.
+   - Crea una base de datos para la aplicación.
 
-4. Import the necessary data:
-   - Follow the instructions in the `data/` directory to import data from SSN and INEGI.
+4. Importa los datos necesarios:
+   - Sigue las instrucciones de la carpeta `data/` para importar datos del SSN y del INEGI.
 
-## Usage
-Once the installation is complete, you can access the application by navigating to `http://localhost:your_port` in your web browser. Replace `your_port` with the port number specified in the `docker-compose.yml` file.
+## Uso
 
-## Data Sources
-- **Servicio Sismológico Nacional (SSN)**: Provides real-time seismic activity data in Mexico.
-- **Instituto Nacional de Estadística y Geografía (INEGI)**: Provides statistical data related to geographical and demographic information.
+Cuando termine la instalación, abre `http://localhost:your_port` en el navegador. Sustituye `your_port` por el puerto indicado en el archivo `docker-compose.yml`.
 
-## Contributing
-Contributions are welcome! Please follow these steps:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Make your changes and commit them (`git commit -m 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Open a pull request.
+## Fuentes de datos
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+- **Servicio Sismológico Nacional (SSN)**: proporciona datos de actividad sísmica en México.
+- **Instituto Nacional de Estadística y Geografía (INEGI)**: proporciona información estadística geográfica y demográfica.
+
+## Contribuciones
+
+Las contribuciones son bienvenidas. Sigue estos pasos:
+
+1. Haz un fork del repositorio.
+2. Crea una rama (`git checkout -b feature-branch`).
+3. Realiza tus cambios y crea un commit (`git commit -m 'Add new feature'`).
+4. Sube la rama (`git push origin feature-branch`).
+5. Abre una solicitud de cambios.
+
+## Licencia
+
+Este proyecto se distribuye bajo la Licencia MIT. Consulta el archivo [LICENSE](LICENSE).
 
 ## Citar este trabajo
+
 Si utiliza este repositorio en su trabajo, por favor cite el artículo asociado:
 
 - DOI: 10.24275/AZC2026E1004
