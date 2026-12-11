@@ -10,6 +10,7 @@ Práctica de Bases de Datos · Escuela Superior de Cómputo (ESCOM), IPN.
 | **Versión con backend** | `./iniciar.sh` levanta las bases, los ETL y las APIs ([inicio rápido](#inicio-rápido)) |
 | **Equipo** | Adrian Damas ([@Actronix09](https://github.com/Actronix09)) y Samuel Hernández ([@Samuel-Hdzx07](https://github.com/Samuel-Hdzx07)) · grupo 3CV4 |
 | **Proyecto propio del equipo** | [Sistema de Comandas](https://github.com/Actronix09/BD-Sistema-de-Comandas). Este repositorio es nuestro proyecto asignado |
+| **Repositorios originales** | Sismos: [gabrielhuav/Seismic-Data-Visualization-System](https://github.com/gabrielhuav/Seismic-Data-Visualization-System) · Agua: [gabrielhuav/data_warehouse_cdmx](https://github.com/gabrielhuav/data_warehouse_cdmx) y [gabrielhuav/Data_Warehouse_static](https://github.com/gabrielhuav/Data_Warehouse_static) · Obras: [gabrielhuav/PublicMunicipalWorks_DWH](https://github.com/gabrielhuav/PublicMunicipalWorks_DWH) |
 
 **Contenido:** [Los tres sistemas](#los-tres-sistemas) · [Hallazgos](#hallazgos-principales) · [Inicio rápido](#inicio-rápido) · [Verificación](#verificación) · [Prácticas del curso](#prácticas-del-curso) · [Estructura](#estructura-del-repositorio) · [Fuentes](#fuentes-de-datos) · [Limitaciones](#limitaciones) · [Créditos](#proyectos-originales-y-créditos)
 
@@ -19,11 +20,11 @@ Práctica de Bases de Datos · Escuela Superior de Cómputo (ESCOM), IPN.
 
 ## Los tres sistemas
 
-| Sistema | Artículo y modelo original | Fuente alterna | Qué agrega |
-|---|---|---|---|
-| [**Sismos**](sismos-usgs/README.md) | *Cuando México tiembla*: catálogo del Servicio Sismológico Nacional (SSN) | [USGS ANSS ComCat](https://doi.org/10.5066/F7MS3QZH), API FDSN | `public.fact_cruce_usgs`: cada sismo del SSN cruzado con una red independiente |
-| [**Agua CDMX**](agua-reportes-sacmex/README.md) | Consumo de agua por colonia, primer semestre de 2019 | [SACMEX, *Reportes de agua*](https://datos.cdmx.gob.mx/dataset/reportes-de-agua) | `public.fact_reporte_agua`: 555,752 reportes ciudadanos para validar la detección de colonias atípicas |
-| [**Obra pública**](obra-publica-srft/README.md) | DW de obra municipal probado con datos sintéticos | [SHCP, *Gasto federalizado*](https://www.transparenciapresupuestaria.gob.mx/Datos-Abiertos), informe definitivo 2025 | `warehouse.fact_srft` y 59 expedientes reales de Temascaltepec |
+| Sistema | Artículo y modelo original | Repositorio original | Fuente alterna | Qué agrega |
+|---|---|---|---|---|
+| [**Sismos**](sismos-usgs/README.md) | *Cuando México tiembla*: catálogo del Servicio Sismológico Nacional (SSN) | [Seismic-Data-Visualization-System](https://github.com/gabrielhuav/Seismic-Data-Visualization-System) | [USGS ANSS ComCat](https://doi.org/10.5066/F7MS3QZH), API FDSN | `public.fact_cruce_usgs`: cada sismo del SSN cruzado con una red independiente |
+| [**Agua CDMX**](agua-reportes-sacmex/README.md) | Consumo de agua por colonia, primer semestre de 2019 | [data_warehouse_cdmx](https://github.com/gabrielhuav/data_warehouse_cdmx) y [Data_Warehouse_static](https://github.com/gabrielhuav/Data_Warehouse_static) | [SACMEX, *Reportes de agua*](https://datos.cdmx.gob.mx/dataset/reportes-de-agua) | `public.fact_reporte_agua`: 555,752 reportes ciudadanos para validar la detección de colonias atípicas |
+| [**Obra pública**](obra-publica-srft/README.md) | DW de obra municipal probado con datos sintéticos | [PublicMunicipalWorks_DWH](https://github.com/gabrielhuav/PublicMunicipalWorks_DWH) | [SHCP, *Gasto federalizado*](https://www.transparenciapresupuestaria.gob.mx/Datos-Abiertos), informe definitivo 2025 | `warehouse.fact_srft` y 59 expedientes reales de Temascaltepec |
 
 En los tres casos se sigue el mismo patrón:
 
