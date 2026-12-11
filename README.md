@@ -4,7 +4,14 @@ Integración de datos oficiales y citables en los data warehouses de tres artíc
 
 Práctica de Bases de Datos · Escuela Superior de Cómputo (ESCOM), IPN.
 
-**Versión publicada:** <https://actronix09.github.io/fuentes-alternas/> (estática; ver [pages/README.md](pages/README.md)).
+| | |
+|---|---|
+| **Versión publicada** | <https://actronix09.github.io/fuentes-alternas/>: los tres tableros sin servidor, con los datos exportados ([cómo funciona](pages/README.md)) |
+| **Versión con backend** | `./iniciar.sh` levanta las bases, los ETL y las APIs ([inicio rápido](#inicio-rápido)) |
+| **Equipo** | Adrian Damas ([@Actronix09](https://github.com/Actronix09)) y Samuel Hernández ([@Samuel-Hdzx07](https://github.com/Samuel-Hdzx07)) · grupo 3CV4 |
+| **Proyecto propio del equipo** | [Sistema de Comandas](https://github.com/Actronix09/BD-Sistema-de-Comandas). Este repositorio es nuestro proyecto asignado |
+
+**Contenido:** [Los tres sistemas](#los-tres-sistemas) · [Hallazgos](#hallazgos-principales) · [Inicio rápido](#inicio-rápido) · [Verificación](#verificación) · [Prácticas del curso](#prácticas-del-curso) · [Estructura](#estructura-del-repositorio) · [Fuentes](#fuentes-de-datos) · [Limitaciones](#limitaciones) · [Créditos](#proyectos-originales-y-créditos)
 
 | Agua CDMX | Obras de Temascaltepec | Sismos |
 |---|---|---|
@@ -91,6 +98,17 @@ python3 verificar.py && python3 verificar_extensiones.py
 
 En Windows, `iniciar.ps1` instala las dependencias en `.runtime/` la primera vez; después se ejecutan `python .\verificar.py` y `python .\verificar_extensiones.py`. Ese mismo script ofrece una alternativa con Python local, que usa Docker solo para las bases: `-SoloDatos` carga las bases sin iniciar los servidores web.
 
+## Prácticas del curso
+
+El profesor nos aceptó este repositorio como proyecto asignado, siempre que cumpla con lo que pide cada práctica. Los entregables se trabajan sobre el sistema de sismos, cada bloque en su rama:
+
+| Prácticas | Rama | Qué hay |
+|---|---|---|
+| 6, 7 y 8 | [`practica6-8`](https://github.com/Actronix09/fuentes-alternas/tree/practica6-8/sismos-usgs/practicas-6-8) | [Normalización](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/normalizacion.md) de las dimensiones, [tres consultas del sistema](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/consultas-sistema.md) en álgebra relacional con su árbol, y [consultas individuales](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/consultas-individuales.md) comprobadas en RelaX |
+| 9 a 12 | [`practica9-12`](https://github.com/Actronix09/fuentes-alternas/tree/practica9-12/sismos-usgs/practicas-9-12) | [Consultas en cálculo relacional](https://github.com/Actronix09/fuentes-alternas/blob/practica9-12/sismos-usgs/practicas-9-12/calculo.md) con su SQL y la comprobación en RelaX |
+
+Cada carpeta trae su README con cómo reproducir los resultados y la evidencia en `evidencia/`.
+
 ## Estructura del repositorio
 
 ```text
@@ -104,6 +122,8 @@ En Windows, `iniciar.ps1` instala las dependencias en `.runtime/` la primera vez
 │   ├── original/           Componentes del proyecto original con su licencia
 │   └── compose.yml
 ├── evidencia/              Resultados de verificación, hashes y capturas
+├── pages/                  Versión estática: exportador, plantillas y sitio publicado
+├── .github/workflows/      Publicación de pages/sitio en GitHub Pages
 ├── iniciar.sh              Arranque en Linux o macOS
 ├── iniciar-docker.ps1      Arranque en Windows, todo en Docker
 ├── iniciar.ps1             Arranque en Windows con Python local
