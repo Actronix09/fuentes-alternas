@@ -4,6 +4,8 @@ Integración de datos oficiales y citables en los data warehouses de tres artíc
 
 Práctica de Bases de Datos · Escuela Superior de Cómputo (ESCOM), IPN.
 
+**Versión publicada:** <https://actronix09.github.io/fuentes-alternas/> (estática; ver [pages/README.md](pages/README.md)).
+
 | Agua CDMX | Obras de Temascaltepec | Sismos |
 |---|---|---|
 | ![Tablero de agua](evidencia/agua-tablero.png) | ![Tablero de obras](evidencia/obras-tablero.png) | ![Interfaz original de sismos](evidencia/sismos-original.png) |

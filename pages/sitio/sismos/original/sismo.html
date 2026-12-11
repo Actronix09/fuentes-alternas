@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="../../estatico.js" data-sistema="sismos" data-fecha="2026-12-11"></script>
+    <meta charset="UTF-8">
+    <title>Mapa de Sismos de México</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #ff0000, #b71c1c);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 2.2em;
+            color: #ffffff;
+        }
+        .controls {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        label {
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9em;
+        }
+        select, input {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95em;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3f51b5;
+            box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #303f9f, #3f51b5);
+        }
+        .map-toggle {
+            display: flex;
+            gap: 10px;
+        }
+        .map-toggle a {
+            background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        .map-toggle a.active {
+            background: linear-gradient(135deg, #303f9f, #3f51b5);
+        }
+        #map { 
+            height: 600px; 
+            width: 100%; 
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        .earthquake-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .stat-card h3 {
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #3f51b5;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3f51b5, #5c6bc0);
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .map-title {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            width: 300px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            z-index: 1000;
+            text-align: center;
+            padding: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+        }
+        .map-legend {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            line-height: 24px;
+            font-size: 0.9em;
+        }
+        .map-legend h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+        }
+        .map-legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.8;
+            border-radius: 50%;
+        }
+        .highlight-marker {
+            animation: glow 2s infinite;
+            font-size: 40px;
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+        }
+        @keyframes glow {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body><div style="background:#eef3ff;border-bottom:1px solid #b9c8ee;padding:.4rem .8rem;font:14px/1.4 system-ui,sans-serif;text-align:center">Captura de la vista predeterminada: cambiar los parámetros del formulario necesita el backend (<code>./iniciar.sh</code>).</div>
+<header>
+    <h1>Sistema de Visualización de Datos Sísmicos, MUTVI 2025, UAM Azcapotzalco</h1>
+    <p style="margin-top: 10px; opacity: 0.8; font-size: 1.1em;">Análisis de la población potencialmente afectada por actividad sísmica</p>
+</header>
+
+<div class="container">
+                <div class="error-message">
+            No se encontraron sismos para los filtros seleccionados.
+        </div>
+        <div class="controls">
+        <form method="GET" id="filterForm">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="id_sismo">ID Sismo</label>
+                    <input type="number" name="id_sismo" id="id_sismo" value="" placeholder="Ej. 296299">
+                </div>
+                <div class="filter-item">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" name="fecha" id="fecha" value="">
+                </div>
+                <div class="filter-item">
+                    <label for="anio">Año</label>
+                    <select name="anio" id="anio">
+                        <option value='2025' >2025</option><option value='2024' >2024</option><option value='2023' >2023</option><option value='2022' >2022</option><option value='2021' >2021</option><option value='2020' >2020</option><option value='2019' >2019</option><option value='2018' >2018</option><option value='2017' >2017</option><option value='2016' >2016</option><option value='2015' >2015</option><option value='2014' >2014</option><option value='2013' >2013</option><option value='2012' >2012</option><option value='2011' >2011</option><option value='2010' >2010</option><option value='2009' >2009</option><option value='2008' >2008</option><option value='2007' >2007</option><option value='2006' >2006</option><option value='2005' >2005</option><option value='2004' >2004</option><option value='2003' >2003</option><option value='2002' >2002</option><option value='2001' >2001</option><option value='2000' >2000</option><option value='1999' >1999</option><option value='1998' >1998</option><option value='1997' >1997</option><option value='1996' >1996</option><option value='1995' >1995</option><option value='1994' >1994</option><option value='1993' >1993</option><option value='1992' >1992</option><option value='1991' >1991</option><option value='1990' >1990</option><option value='1989' >1989</option><option value='1988' >1988</option><option value='1987' >1987</option><option value='1986' >1986</option><option value='1985' >1985</option><option value='1984' >1984</option><option value='1983' >1983</option><option value='1982' >1982</option><option value='1981' >1981</option><option value='1980' >1980</option><option value='1979' >1979</option><option value='1978' >1978</option><option value='1977' >1977</option><option value='1976' >1976</option><option value='1975' >1975</option><option value='1974' >1974</option><option value='1973' >1973</option><option value='1972' >1972</option><option value='1971' >1971</option><option value='1970' >1970</option><option value='1969' >1969</option><option value='1968' >1968</option><option value='1967' >1967</option><option value='1966' >1966</option><option value='1965' >1965</option><option value='1964' >1964</option><option value='1963' >1963</option><option value='1962' >1962</option><option value='1961' >1961</option><option value='1960' >1960</option><option value='1959' >1959</option><option value='1958' >1958</option><option value='1957' >1957</option><option value='1956' >1956</option><option value='1955' >1955</option><option value='1954' >1954</option><option value='1953' >1953</option><option value='1952' >1952</option><option value='1951' >1951</option><option value='1950' >1950</option><option value='1949' >1949</option><option value='1948' >1948</option><option value='1947' >1947</option><option value='1946' >1946</option><option value='1945' >1945</option><option value='1944' >1944</option><option value='1943' >1943</option><option value='1942' >1942</option><option value='1941' >1941</option><option value='1940' >1940</option><option value='1939' >1939</option><option value='1938' >1938</option><option value='1937' >1937</option><option value='1936' >1936</option><option value='1935' >1935</option><option value='1934' >1934</option><option value='1933' >1933</option><option value='1932' >1932</option><option value='1931' >1931</option><option value='1930' >1930</option><option value='1929' >1929</option><option value='1928' >1928</option><option value='1927' >1927</option><option value='1926' >1926</option><option value='1925' >1925</option><option value='1924' >1924</option><option value='1923' >1923</option><option value='1922' >1922</option><option value='1921' >1921</option><option value='1920' >1920</option><option value='1919' >1919</option><option value='1918' >1918</option><option value='1917' >1917</option><option value='1916' >1916</option><option value='1915' >1915</option><option value='1914' >1914</option><option value='1913' >1913</option><option value='1912' >1912</option><option value='1911' >1911</option><option value='1910' >1910</option><option value='1909' >1909</option><option value='1908' >1908</option><option value='1907' >1907</option><option value='1906' >1906</option><option value='1905' >1905</option><option value='1904' >1904</option><option value='1903' >1903</option><option value='1902' >1902</option><option value='1901' >1901</option><option value='1900' >1900</option>                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="magnitud">Magnitud Mínima</label>
+                    <input type="number" name="magnitud" id="magnitud" min="2.0" max="9.0" step="0.1" value="2">
+                </div>
+                <div class="filter-item">
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                </div>
+            </div>
+        </form>
+        <div class="map-toggle">
+            <a href="vista.html">Inicio</a>
+            <a href="sismos.html" class="active">Sismos</a>
+            <a href="std2.html">Población</a>
+            <a href="aeconomica.html">Economía</a>
+            <a href="std.html">Riesgo</a>
+            <a href="../index.html">Validación USGS</a>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="earthquake-stats" id="earthquakeStats">
+        <div class="stat-card">
+            <h3>Total de Sismos</h3>
+            <div class="stat-value">0</div>
+            <p>Sismos registrados en el período seleccionado</p>
+        </div>
+        <div class="stat-card">
+            <h3>Sismo de Mayor Magnitud</h3>
+            <div class="stat-value">
+                N/A            </div>
+            <p>Magnitud máxima registrada</p>
+        </div>
+        <div class="stat-card">
+            <h3>Región más Activa</h3>
+            <div class="stat-value">
+                N/A            </div>
+            <p>Zona con mayor actividad sísmica</p>
+        </div>
+    </div>
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="datos_sismicos.html" style="
+            display: inline-block;
+            background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+            color: white;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;">
+            <i class="fas fa-chart-bar"></i> Visualizar Datos Sísmicos Detallados
+        </a>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+    var map = L.map('map', {
+        center: [19.5, -99.3], // Centrado en el sismo de Naucalpan
+        zoom: 12,
+        zoomControl: true
+    });
+
+    // fuentes-alternas: CARTO exige ahora una clave de API y devuelve teselas de aviso;
+    // se usa OpenStreetMap, igual que en las demás páginas del proyecto original.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    var sismosData = [];
+    var zonasData = [{"pobtot":"1425607","nom_ent":"Aguascalientes","latitud":21.8833,"longitud":-102.2833},{"pobtot":"3769020","nom_ent":"Baja California","latitud":32.6519,"longitud":-115.4683},{"pobtot":"798447","nom_ent":"Baja California Sur","latitud":24.1444,"longitud":-110.3},{"pobtot":"928363","nom_ent":"Campeche","latitud":19.8439,"longitud":-90.525},{"pobtot":"731391","nom_ent":"Colima","latitud":19.2452,"longitud":-103.7247},{"pobtot":"5543828","nom_ent":"Chiapas","latitud":16.7597,"longitud":-93.1131},{"pobtot":"3741869","nom_ent":"Chihuahua","latitud":28.6353,"longitud":-106.0889},{"pobtot":"9209944","nom_ent":"Ciudad de Mexico","latitud":19.4326,"longitud":-99.1332},{"pobtot":"1832650","nom_ent":"Durango","latitud":24.0203,"longitud":-104.6572},{"pobtot":"6166934","nom_ent":"Guanajuato","latitud":21.019,"longitud":-101.2574},{"pobtot":"3540685","nom_ent":"Guerrero","latitud":17.5506,"longitud":-99.5005},{"pobtot":"3082841","nom_ent":"Hidalgo","latitud":20.0911,"longitud":-98.7624},{"pobtot":"8348151","nom_ent":"Jalisco","latitud":20.6667,"longitud":-103.3333},{"pobtot":"16992418","nom_ent":"Mexico","latitud":19.36,"longitud":-99.63},{"pobtot":"1971520","nom_ent":"Morelos","latitud":18.9186,"longitud":-99.2308},{"pobtot":"1235456","nom_ent":"Nayarit","latitud":21.5095,"longitud":-104.8957},{"pobtot":"5784442","nom_ent":"Nuevo Leon","latitud":25.6751,"longitud":-100.3185},{"pobtot":"4132148","nom_ent":"Oaxaca","latitud":17.0732,"longitud":-96.7266},{"pobtot":"6583278","nom_ent":"Puebla","latitud":19.0434,"longitud":-98.198},{"pobtot":"2368467","nom_ent":"Queretaro","latitud":20.5888,"longitud":-100.3899},{"pobtot":"1857985","nom_ent":"Quintana Roo","latitud":21.1619,"longitud":-86.8515},{"pobtot":"2822255","nom_ent":"San Luis Potosi","latitud":22.1498,"longitud":-100.9751},{"pobtot":"3026943","nom_ent":"Sinaloa","latitud":24.8042,"longitud":-107.4318},{"pobtot":"2944840","nom_ent":"Sonora","latitud":29.0892,"longitud":-110.9613},{"pobtot":"2402598","nom_ent":"Tabasco","latitud":17.9869,"longitud":-92.9303},{"pobtot":"3527735","nom_ent":"Tamaulipas","latitud":23.7369,"longitud":-99.1411},{"pobtot":"1342977","nom_ent":"Tlaxcala","latitud":19.3181,"longitud":-98.2375},{"pobtot":"2320898","nom_ent":"Yucatan","latitud":20.9754,"longitud":-89.6167},{"pobtot":"1622138","nom_ent":"Zacatecas","latitud":22.7709,"longitud":-102.5832}];
+
+    // Log sismos data for debugging
+    console.log('Sismos Data:', sismosData);
+
+    function getColor(magnitud) {
+        magnitud = parseFloat(magnitud);
+        if (magnitud >= 6.0) return '#F44336'; // Red
+        if (magnitud >= 4.0) return '#FF9800'; // Orange
+        return '#4CAF50'; // Green
+    }
+
+    // Capa de calor (magnitud >= 2.0)
+    var heatData = [];
+    sismosData.forEach(function(sismo) {
+        if (sismo.magnitud >= 2.0 && sismo.latitud && sismo.longitud) {
+            var intensity = (parseFloat(sismo.magnitud) - 2) / 7; // Normalizar 2.0-9.0
+            heatData.push([parseFloat(sismo.latitud), parseFloat(sismo.longitud), intensity]);
+        }
+    });
+
+    var heatLayer = L.heatLayer(heatData, {
+        radius: 6,
+        blur: 10,
+        maxZoom: 12,
+        minOpacity: 0.3,
+        gradient: {
+            0.4: 'blue',
+            0.6: 'lime',
+            0.7: 'yellow',
+            0.8: 'orange',
+            1.0: 'red'
+        }
+    });
+
+    // Capa de sismos (magnitud >= 2.0)
+    var sismosMarkers = L.markerClusterGroup({
+        showCoverageOnHover: false
+    });
+
+    // Layer for the highlighted sismo to avoid clustering
+    var highlightLayer = L.featureGroup();
+
+    sismosData.forEach(function(sismo) {
+        if (sismo.magnitud >= 2.0 && sismo.latitud && sismo.longitud) {
+            var mag = parseFloat(sismo.magnitud);
+            var isTargetSismo = sismo.id_sismo.toString() === '296299';
+            console.log('Processing sismo:', sismo.id_sismo, 'Is Target:', isTargetSismo);
+
+            if (isTargetSismo) {
+                // Highlighted marker for Naucalpan sismo
+                var marker = L.marker([parseFloat(sismo.latitud), parseFloat(sismo.longitud)], {
+                    icon: L.divIcon({
+                        className: '',
+                        html: '<span class="highlight-marker">📌</span>',
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 20]
+                    }),
+                    zIndexOffset: 1000
+                }).bindPopup(
+                    `<div class="popup-title">Sismo de Magnitud ${mag.toFixed(1)}</div>` +
+                    `<div class="popup-data"><span class="popup-label">ID:</span> ${sismo.id_sismo}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Fecha:</span> ${formatDate(sismo.fecha)}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Hora:</span> ${sismo.hora_utc}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Profundidad:</span> ${sismo.profundidad} km</div>` +
+                    `<div class="popup-data"><span class="popup-label">Ubicación:</span> ${sismo.referencia_de_localizacion}</div>` +
+                    `<div style="color: #FFD700; font-weight: bold;">Sismo destacado</div>`,
+                    { maxWidth: 200 }
+                );
+                highlightLayer.addLayer(marker);
+                console.log('Added highlight marker for 296299');
+            } else {
+                // Other sismos
+                var color = getColor(mag);
+                var marker = L.circleMarker([parseFloat(sismo.latitud), parseFloat(sismo.longitud)], {
+                    radius: Math.max(mag * 1.5, 5),
+                    color: color,
+                    fillColor: color,
+                    fillOpacity: 0.6,
+                    weight: 2
+                }).bindPopup(
+                    `<div class="popup-title">Sismo de Magnitud ${mag.toFixed(1)}</div>` +
+                    `<div class="popup-data"><span class="popup-label">ID:</span> ${sismo.id_sismo}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Fecha:</span> ${formatDate(sismo.fecha)}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Hora:</span> ${sismo.hora_utc}</div>` +
+                    `<div class="popup-data"><span class="popup-label">Profundidad:</span> ${sismo.profundidad} km</div>` +
+                    `<div class="popup-data"><span class="popup-label">Ubicación:</span> ${sismo.referencia_de_localizacion}</div>`,
+                    { maxWidth: 200 }
+                );
+                sismosMarkers.addLayer(marker);
+            }
+        }
+    });
+
+    // Capa de zonas pobladas
+    var zonasLayer = L.featureGroup();
+    var hasZonas = zonasData.length > 0;
+    if (hasZonas) {
+        zonasData.forEach(function(zona) {
+            if (zona.latitud && zona.longitud && zona.pobtot) {
+                var pob = parseInt(zona.pobtot);
+                var marker = L.circleMarker([parseFloat(zona.latitud), parseFloat(zona.longitud)], {
+                    radius: Math.log(pob / 10000) * 2,
+                    color: 'blue',
+                    fillColor: 'blue',
+                    fillOpacity: 0.5,
+                    weight: 1
+                }).bindPopup(
+                    `<div class="popup-title">${zona.nom_ent}</div>` +
+                    `<div class="popup-data">Población: ${pob.toLocaleString()}</div>`,
+                    { maxWidth: 200 }
+                );
+                zonasLayer.addLayer(marker);
+            }
+        });
+    }
+
+    // Añadir capas
+    heatLayer.addTo(map);
+    sismosMarkers.addTo(map);
+    highlightLayer.addTo(map);
+    if (hasZonas) {
+        zonasLayer.addTo(map);
+    }
+
+    // Controles de capas
+    var baseLayers = {};
+    var overlayLayers = {
+        'Zonas de Actividad Sísmica': heatLayer,
+        'Sismos (≥2.0)': sismosMarkers,
+        'Sismo Destacado': highlightLayer
+    };
+    if (hasZonas) {
+        overlayLayers['Estados Poblados'] = zonasLayer;
+    }
+    L.control.layers(baseLayers, overlayLayers).addTo(map);
+
+    // Añadir título
+    var title = L.control({position: 'topleft'});
+    title.onAdd = function(map) {
+        var div = L.DomUtil.create('div', 'map-title');
+        div.innerHTML = '<b>Sismos y Población en México</b>';
+        return div;
+    };
+    title.addTo(map);
+
+    // Añadir leyenda
+    var legend = L.control({position: 'bottomright'});
+    legend.onAdd = function(map) {
+        var div = L.DomUtil.create('div', 'map-legend');
+        div.innerHTML = `
+            <h4>Magnitud de Sismos</h4>
+            <i style="background:#FFD700;"></i> Sismo Destacado (ID: 296299)<br>
+            <i style="background:#F44336;"></i> ≥ 6.0<br>
+            <i style="background:#FF9800;"></i> 4.0 - 5.9<br>
+            <i style="background:#4CAF50;"></i> 2.0 - 3.9<br>
+            ${hasZonas ? `
+            <h4>Estados</h4>
+            <i style="background:blue;"></i> Población > 50,000
+            ` : ''}
+        `;
+        return div;
+    };
+    legend.addTo(map);
+
+    function formatDate(dateString) {
+        var date = new Date(dateString);
+        var day = String(date.getDate()).padStart(2, '0');
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        var year = date.getFullYear();
+        return day + '/' + month + '/' + year;
+    }
+</script>
+</body>
+</html>
