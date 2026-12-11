@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuentes alternas para tres data warehouses</title>
+<style>
+  :root { --fondo:#f6f7f9; --tarjeta:#fff; --texto:#1c2430; --tenue:#566175; --linea:#d9dee6; --acento:#123f8f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#12161d; --tarjeta:#1b212b; --texto:#e8ecf2; --tenue:#a2adbf; --linea:#2d3644; --acento:#7aa5f5; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .aviso { background:#fff4d6; color:#4a3b00; border-bottom:1px solid #e0c46b; padding:.6rem 1rem; text-align:center; font-size:.95rem; }
+  .aviso code { background:rgba(0,0,0,.08); padding:0 .3em; border-radius:3px; }
+  header, main, footer { max-width:64rem; margin:0 auto; padding:0 1rem; }
+  header { padding-top:2rem; }
+  h1 { font-size:clamp(1.6rem,4vw,2.3rem); line-height:1.2; margin:0 0 .5rem; }
+  .sub { color:var(--tenue); margin:0 0 1.5rem; max-width:48rem; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:1rem; margin:1.5rem 0; }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--linea); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; }
+  .tarjeta h2 { margin:.1rem 0 .2rem; font-size:1.25rem; }
+  .etiqueta { color:var(--tenue); font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; margin:0; }
+  .tarjeta p { margin:.4rem 0; }
+  .agrega { color:var(--tenue); font-size:.95rem; }
+  .botones { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:auto; padding-top:.8rem; }
+  .boton { display:inline-block; padding:.5rem .8rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; border:1px solid var(--acento); }
+  .boton.principal { background:var(--acento); color:#fff; }
+  .boton.secundario { color:var(--acento); }
+  .hallazgos { background:var(--tarjeta); border:1px solid var(--linea); border-radius:10px; padding:.2rem 1.1rem; }
+  footer { padding:1.5rem 1rem 2.5rem; color:var(--tenue); font-size:.9rem; }
+  a { color:var(--acento); }
+</style>
+</head>
+<body>
+<div class="aviso" role="note">Versión estática: datos exportados el 2026-12-11 desde los contenedores; para la versión con backend, <code>./iniciar.sh</code>.</div>
+<header>
+  <h1>Fuentes alternas para tres data warehouses</h1>
+  <p class="sub">Integración de datos oficiales y citables en los data warehouses de tres artículos académicos: un catálogo sísmico, el consumo de agua de la Ciudad de México y la obra pública municipal. Cada sistema conserva el modelo original del artículo y le agrega un hecho nuevo, cargado desde una fuente pública.</p>
+</header>
+<main>
+  <div class="rejilla">
+    <section class="tarjeta">
+      <p class="etiqueta">Sistema 1 · Sismos</p>
+      <h2>Catálogo sísmico SSN ↔ USGS</h2>
+      <p class="agrega">Artículo <em>Cuando México tiembla</em> (catálogo del Servicio Sismológico Nacional). Fuente alterna: USGS ANSS ComCat.</p>
+      <p>Agrega <code>public.fact_cruce_usgs</code>: cada sismo del SSN cruzado con una red independiente.</p>
+      <div class="botones">
+        <a class="boton principal" href="sismos/">Tablero</a>
+        <a class="boton secundario" href="sismos/original/vista.html">Interfaz original</a>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <p class="etiqueta">Sistema 2 · Agua</p>
+      <h2>Agua CDMX</h2>
+      <p class="agrega">Consumo de agua por colonia, primer semestre de 2019. Fuente alterna: SACMEX, <em>Reportes de agua</em>.</p>
+      <p>Agrega <code>public.fact_reporte_agua</code>: 555,752 reportes ciudadanos para validar la detección de colonias atípicas.</p>
+      <div class="botones">
+        <a class="boton principal" href="agua/">Tablero</a>
+        <a class="boton secundario" href="agua/sistema/">Interfaz original</a>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <p class="etiqueta">Sistema 3 · Obras</p>
+      <h2>Obra pública de Temascaltepec</h2>
+      <p class="agrega">DW de obra municipal probado con datos sintéticos. Fuente alterna: SHCP, <em>Gasto federalizado</em>, informe definitivo 2025.</p>
+      <p>Agrega <code>warehouse.fact_srft</code> y 59 expedientes reales de Temascaltepec.</p>
+      <div class="botones">
+        <a class="boton principal" href="obras/">Tablero</a>
+        <a class="boton secundario" href="obras/expedientes/">Expedientes</a>
+        <a class="boton secundario" href="obras/sistema/">Interfaz original</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="hallazgos">
+    <h2>Hallazgos principales</h2>
+    <ul>
+      <li><strong>Sismos:</strong> el DW del artículo une la fecha local del SSN con la hora UTC, así que 74,927 sismos (23.7 %) quedan con un día de menos. Con la fecha corregida, la proporción de sismos M ≥ 4.5 que confirma el USGS pasa de 64.2 % a 83.5 %.</li>
+      <li><strong>Agua:</strong> el artículo prioriza inspecciones con un puntaje de atipicidad del consumo, pero no tenía reportes reales con qué evaluarlo. El tablero lo contrasta con los reportes de <em>falta de agua</em> del mismo semestre de 2019.</li>
+      <li><strong>Obras:</strong> el sistema solo se había probado con datos sintéticos. Ahora contiene las 59 obras con recursos federales de Temascaltepec en 2025: $58,834,555.00 aprobados y $58,803,710.52 pagados.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Versión estática: los tableros leen archivos JSON exportados una sola vez. Lo que necesita servidor (consultas SPARQL, inicio de sesión y edición en obras, rango libre de años en sismos, parámetros de las páginas PHP) se explica en <a href="https://github.com/Actronix09/fuentes-alternas/blob/main/pages/README.md">pages/README.md</a>. Código y datos: <a href="https://github.com/Actronix09/fuentes-alternas">Actronix09/fuentes-alternas</a>.</p>
+  <p>Práctica de Bases de Datos · Escuela Superior de Cómputo (ESCOM), IPN.</p>
+</footer>
+</body>
+</html>
