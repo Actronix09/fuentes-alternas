@@ -1,0 +1,31 @@
+-- I2 · Subconjunto real de 20 filas de dw.v_pares.
+-- Los identificadores id_cruce son los del DW y evitan eliminar duplicados.
+Muestra = { id_cruce:number, red_localizacion:string, tipo_mag_usgs:string, delta_magnitud:number, variante:string, independiente:boolean
+  59173, us, mb, -0.5, corregida, true
+  59174, us, mb, 0, corregida, true
+  59175, us, mb, 0, corregida, true
+  59176, us, mb, 0, corregida, true
+  59177, us, mb, 0, corregida, true
+  59183, us, mb, 0, corregida, true
+  59184, us, mb, 0, corregida, true
+  59185, us, mb, 0, corregida, true
+  59186, us, mb, 0, corregida, true
+  59187, us, mb, -0.39999999999999947, corregida, true
+  59188, us, mb, -0.5, corregida, true
+  59190, us, mb, 0, corregida, true
+  59191, us, mb, 0, corregida, true
+  59192, us, mb, 0, corregida, true
+  59193, us, mb, 0, corregida, true
+  59194, us, mb, 0, corregida, true
+  59195, us, mb, 0, corregida, true
+  59196, us, mb, 0, corregida, true
+  59197, us, mb, 0, corregida, true
+  59198, us, mb, 0, corregida, true
+}
+Pares = sigma variante='corregida' and independiente=true (Muestra)
+Proyectada = pi id_cruce, red_localizacion, tipo_mag_usgs,
+                abs(delta_magnitud)->delta_abs_mag (Pares)
+Agrupada = gamma red_localizacion, tipo_mag_usgs;
+               count(*)->pares,
+               avg(delta_abs_mag)->delta_abs_mag_media (Proyectada)
+tau pares desc, red_localizacion asc, tipo_mag_usgs asc (sigma pares >= 20 (Agrupada))

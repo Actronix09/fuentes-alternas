@@ -1,0 +1,18 @@
+RelaX: resultados de las tres expresiones ejecutadas sobre muestras con identificadores reales del DW.
+
+I1
+ decada | rango_magnitud | pares_independientes | dif_abs_prof_media_km
+ 2010 | M 4.0 – 4.4 | 20 | 10.625050000000002
+(1 fila de muestra; la consulta SQL completa devuelve 27 combinaciones)
+
+I2
+ red_localizacion | tipo_mag_usgs | pares | delta_abs_mag_media
+ us | mb | 20 | 0.06999999999999999
+(1 fila de muestra; la consulta SQL completa devuelve 11 combinaciones)
+
+I3
+ id_externo | fecha_hora_utc | magnitud | tipo_magnitud | lugar | resultado
+ us2000ahv0 | 2017-09-08 04:49:19.18+00 | 8.2 | mww | 2017 Tehuantepec, Mexico Earthquake | ambas
+ iscgem914271 | 1907-10-16 13:57:22.76+00 | 7.44 | mw | 69 km SSW of La Libertad, Mexico | solo_usgs
+ us7000t1bu | 2026-07-17 14:48:39.881+00 | 7.3 | mww | 60 km WSW of Puerto Madero, Mexico | fuera_de_cobertura
+(3 filas de muestra; la consulta SQL completa devuelve 464 eventos)

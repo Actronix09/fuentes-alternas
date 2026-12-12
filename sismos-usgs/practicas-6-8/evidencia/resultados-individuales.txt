@@ -1,0 +1,508 @@
+decada | rango_magnitud | pares_independientes | dif_abs_prof_media_km
+1970 | M 4.0 – 4.4 | 190 | 6.8
+1970 | M 4.5 – 4.9 | 228 | 6.7
+1970 | M 5.0 – 5.9 | 119 | 8.1
+1970 | M < 4.0 | 74 | 4.5
+1980 | M 4.0 – 4.4 | 208 | 14.2
+1980 | M 4.5 – 4.9 | 335 | 17.0
+1980 | M 5.0 – 5.9 | 196 | 16.7
+1980 | M < 4.0 | 86 | 6.7
+1990 | M 4.0 – 4.4 | 449 | 19.8
+1990 | M 4.5 – 4.9 | 850 | 25.9
+1990 | M 5.0 – 5.9 | 202 | 21.7
+1990 | M 6.0 – 6.9 | 26 | 12.0
+1990 | M < 4.0 | 146 | 2.0
+2000 | M 4.0 – 4.4 | 444 | 12.5
+2000 | M 4.5 – 4.9 | 484 | 17.6
+2000 | M 5.0 – 5.9 | 180 | 14.4
+2000 | M 6.0 – 6.9 | 22 | 12.7
+2000 | M < 4.0 | 150 | 1.1
+2010 | M 4.0 – 4.4 | 1227 | 12.1
+2010 | M 4.5 – 4.9 | 792 | 13.3
+2010 | M 5.0 – 5.9 | 313 | 10.3
+2010 | M 6.0 – 6.9 | 37 | 7.1
+2010 | M < 4.0 | 328 | 10.3
+2020 | M 4.0 – 4.4 | 679 | 7.7
+2020 | M 4.5 – 4.9 | 586 | 9.5
+2020 | M 5.0 – 5.9 | 145 | 8.6
+2020 | M < 4.0 | 27 | 6.0
+(27 rows)
+red_localizacion | tipo_mag_usgs | pares | delta_abs_mag_media
+us | mb | 6686 | 0.20
+ci | ml | 674 | 0.21
+us | mwc | 318 | 0.24
+us | mww | 310 | 0.13
+us | mw | 157 | 0.24
+ci | mw | 92 | 0.22
+iscgem | mw | 92 | 0.18
+us | mwr | 84 | 0.25
+us | ms | 79 | 0.11
+us | mwb | 73 | 0.19
+us | ml | 34 | 0.33
+(11 rows)
+id_usgs | fecha_hora_utc | magnitud | tipo_magnitud | lugar | estado_cruce
+us2000ahv0 | 2017-09-08 04:49:19.18+00 | 8.2 | mww | 2017 Tehuantepec, Mexico Earthquake | Con contraparte SSN
+iscgem906183 | 1932-06-03 10:36:58.08+00 | 8.1 | mw | 1932 Jalisco, Mexico Earthquake | Con contraparte SSN
+usp0002jwe | 1985-09-19 13:17:47.35+00 | 8 | mw | 1985 Michoacan, Mexico Earthquake | Con contraparte SSN
+usp00074vc | 1995-10-09 15:35:53.91+00 | 8 | mw | 1995 Colima-Jalisco, Mexico Earthquake | Con contraparte SSN
+iscgem908744 | 1928-06-17 03:19:32.37+00 | 7.99 | mw | 15 km ESE of San Gabriel Mixtepec, Mexico | Con contraparte SSN
+official19020923201800000 | 1902-09-23 20:18:00+00 | 7.8 | mw | Central Chiapas, Mexico | Con contraparte SSN
+iscgem16957951 | 1907-04-15 06:08:25.35+00 | 7.8 | mw | 2 km NW of Teojomulco, Mexico | Con contraparte SSN
+iscgem906234 | 1932-06-18 10:12:32.93+00 | 7.8 | mw | 7 km E of Los Tepames, Mexico | Con contraparte SSN
+iscgem913939 | 1915-09-07 01:20:49.1+00 | 7.7 | mw | 12 km NW of Chalatenango, El Salvador | Con contraparte SSN
+iscgem906247 | 1932-06-22 12:59:30.55+00 | 7.7 | mw | 12 km NNE of La Central, Mexico | Con contraparte SSN
+usp0000xp7 | 1978-11-29 19:52:47.6+00 | 7.7 | ms | 2 km ESE of San Agustín Loxicha, Mexico | Con contraparte SSN
+iscgem16958148 | 1911-06-07 11:02:49.32+00 | 7.6 | mw | 19 km W of Arteaga, Mexico | Con contraparte SSN
+iscgem906564 | 1931-01-15 01:50:48.03+00 | 7.6 | mw | 5 km SSW of San Miguel Suchixtepec, Mexico | Con contraparte SSN
+iscgem900764 | 1941-04-15 19:09:56.68+00 | 7.6 | mw | 21 km ESE of Coalcomán de Vázquez Pallares, Mexico | Con contraparte SSN
+iscgem886928 | 1957-07-28 08:40:12.65+00 | 7.6 | mw | 8 km ENE of Apantla, Mexico | Con contraparte SSN
+usp0000zbw | 1979-03-14 11:07:16.3+00 | 7.6 | ms | 12 km SSE of Vallecitos de Zaragoza, Mexico | Con contraparte SSN
+usp0002jyp | 1985-09-21 01:37:13.47+00 | 7.6 | mw | 7 km N of Pantla, Mexico | Con contraparte SSN
+usp000bnyr | 2003-01-22 02:06:34.61+00 | 7.6 | mwb | 16 km SSW of Cuyutlán, Mexico | Con contraparte SSN
+us7000i9bw | 2022-09-19 18:05:08.217+00 | 7.6 | mww | 35 km SSW of Aguililla, Mexico | Con contraparte SSN
+iscgem16958175 | 1911-12-16 19:14:27.11+00 | 7.51 | mw | 25 km S of Tetitlán, Mexico | Con contraparte SSN
+iscgem908920 | 1928-10-09 03:01:14.73+00 | 7.51 | mw | 6 km WSW of San Miguel Panixtlahuaca, Mexico | Con contraparte SSN
+official19020419022400000 | 1902-04-19 02:24:00+00 | 7.5 | mw | Near Quetzaltenango, Guatemala | Con contraparte SSN
+iscgem16958045 | 1909-07-30 10:51:51.97+00 | 7.5 | mw | 27 km SSE of San Andrés Playa Encantada (El Podrido), Mexico | Con contraparte SSN
+usp00000bf | 1973-01-30 21:01:12.5+00 | 7.5 | ms | 35 km SW of Aguililla, Mexico | Con contraparte SSN
+usp0000ex3 | 1976-02-04 09:01:43.4+00 | 7.5 | mw | 7 km N of Los Amates, Guatemala | Con contraparte SSN
+usp0009f7v | 1999-09-30 16:31:15.69+00 | 7.5 | mwc | 15 km W of San Baltazar Loxicha, Mexico | Con contraparte SSN
+iscgem16957987 | 1908-03-26 23:03:30.3+00 | 7.46 | mw | 6 km S of Copala, Mexico | Con contraparte SSN
+iscgem914271 | 1907-10-16 13:57:22.76+00 | 7.44 | mw | 69 km SSW of La Libertad, Mexico | Solo USGS
+iscgem908552 | 1928-03-22 04:17:04.59+00 | 7.44 | mw | 8 km ENE of Santiago Xanica, Mexico | Con contraparte SSN
+official19030114014800000 | 1903-01-14 01:48:00+00 | 7.4 | mw | Near the coast of Oaxaca, Mexico | Con contraparte SSN
+iscgem903401 | 1937-12-23 13:18:03.46+00 | 7.4 | mw | 3 km W of Huixtepec, Mexico | Con contraparte SSN
+iscgem899723 | 1943-02-22 09:20:48.56+00 | 7.4 | mw | 18 km SSW of Palos Blancos, Mexico | Con contraparte SSN
+iscgem854871 | 1965-08-23 19:46:02.62+00 | 7.4 | mw | 4 km NW of Santa María Zapotitlán, Mexico | Con contraparte SSN
+usp00073c5 | 1995-09-14 14:04:31.43+00 | 7.4 | mwb | 5 km N of Azoyú, Mexico | Con contraparte SSN
+usp000jghj | 2012-03-20 18:02:47.44+00 | 7.4 | mww | 6 km E of Santiago Llano Grande, Mexico | Con contraparte SSN
+us6000ah9t | 2020-06-23 15:29:04.35+00 | 7.4 | mww | 9 km SE of Santa María Xadani, Mexico | Con contraparte SSN
+iscgem908823 | 1928-08-04 18:26:18.11+00 | 7.36 | mw | 40 km S of Corralero, Mexico | Con contraparte SSN
+iscgem904696 | 1935-12-14 22:05:26.22+00 | 7.31 | mw | 4 km SSW of Puerto Madero, Mexico | Con contraparte SSN
+cent19000120063300000 | 1900-01-20 06:33:00+00 | 7.3 | mw | Jalisco, Mexico | Con contraparte SSN
+iscgem817583 | 1968-08-02 14:06:44.7+00 | 7.3 | mw | 9 km WSW of La Humedad, Mexico | Con contraparte SSN
+iscgem797311 | 1970-04-29 14:01:35.44+00 | 7.3 | mw | 34 km SW of Puerto Madero, Mexico | Con contraparte SSN
+usp0001gnv | 1981-10-25 03:22:15.57+00 | 7.3 | ms | 7 km NNE of Petacalco, Mexico | Con contraparte SSN
+usp000gxkj | 2009-05-28 08:24:46.56+00 | 7.3 | mwc | 46 km NW of Guanaja, Honduras | Solo USGS
+us7000t1bu | 2026-07-17 14:48:39.881+00 | 7.3 | mww | 60 km WSW of Puerto Madero, Mexico | Fuera de cobertura SSN
+iscgem16957902 | 1906-04-10 21:22:53.95+00 | 7.29 | mw | 61 km NNW of La Paz, Mexico | Solo USGS
+iscgem865780 | 1964-07-06 07:22:13.19+00 | 7.28 | mw | 10 km SW of Villa Nicolás Bravo, Mexico | Con contraparte SSN
+iscgem890579 | 1954-04-29 11:34:39.26+00 | 7.21 | mw | 94 km SSW of La Libertad, Mexico | Con contraparte SSN
+iscgem913977 | 1914-03-30 00:41:04.4+00 | 7.2 | mw | 127 km SW of La Esperanza (El Zapotal), Mexico | Solo USGS
+usp0006030 | 1993-09-10 19:12:54.62+00 | 7.2 | mw | 24 km W of Puerto Madero, Mexico | Con contraparte SSN
+usp00075gf | 1995-10-21 02:38:57.12+00 | 7.2 | mw | 13 km NW of Ocozocoautla de Espinosa, Mexico | Con contraparte SSN
+usp0007vrx | 1997-01-11 20:28:26.02+00 | 7.2 | mwb | 46 km WNW of El Habillal, Mexico | Con contraparte SSN
+ci14607652 | 2010-04-04 22:40:42.36+00 | 7.2 | mw | The 2010 Sierra El Mayor, B.C., Mexico Earthquake | Con contraparte SSN
+usb000pq41 | 2014-04-18 14:27:24.92+00 | 7.2 | mww | 9 km ENE of Coyuquilla Norte, Mexico | Con contraparte SSN
+us2000d3km | 2018-02-16 23:39:39.28+00 | 7.2 | mww | 4 km S of Pinotepa de Don Luis, Mexico | Con contraparte SSN
+iscgem901929 | 1939-05-02 13:14:54.02+00 | 7.19 | mw | 92 km NNE of San Luis, Mexico | Con contraparte SSN
+iscgem16957988 | 1908-03-27 03:47:23.71+00 | 7.18 | mw | 15 km SSW of Colonia Luces en el Mar, Mexico | Con contraparte SSN
+iscgem913745 | 1917-12-29 22:50:39.88+00 | 7.18 | mw | 31 km S of San Francisco Cozoaltepec, Mexico | Con contraparte SSN
+iscgem895966 | 1950-10-23 16:13:28.75+00 | 7.17 | mw | 1 km NNW of Champerico, Guatemala | Con contraparte SSN
+iscgem912158 | 1921-02-04 08:22:40.62+00 | 7.11 | mw | 32 km NE of Chajul, Guatemala | Con contraparte SSN
+cent19011209021700000 | 1901-12-09 02:17:00+00 | 7.1 | mw | Gulf of California | Con contraparte SSN
+cent19021212231000000 | 1902-12-12 23:10:00+00 | 7.1 | mw | Baja California, Mexico | Con contraparte SSN
+iscgem896193 | 1950-12-14 14:15:54.82+00 | 7.1 | mw | 0 km SW of Igualapa, Mexico | Con contraparte SSN
+usp0007dv6 | 1996-02-25 03:08:15.87+00 | 7.1 | mw | 24 km SSW of Santa María Chico Ometepec, Mexico | Con contraparte SSN
+us2000ar20 | 2017-09-19 18:14:38.09+00 | 7.1 | mww | 1 km S of Matzaco, Mexico | Con contraparte SSN
+iscgem16958056 | 1909-10-31 10:23:21.77+00 | 7.07 | mw | 66 km SSW of Nuxco, Mexico | Con contraparte SSN
+iscgem905294 | 1934-11-30 02:05:16.82+00 | 7.04 | mw | 102 km SW of Barra de Navidad, Mexico | Con contraparte SSN
+iscgem899448 | 1944-06-28 07:58:55.88+00 | 7.04 | mw | 70 km SW of Puerto Madero, Mexico | Con contraparte SSN
+iscgem913151 | 1918-05-23 11:57:40.02+00 | 7.01 | mw | 41 km SSW of Heroica Guaymas, Mexico | Con contraparte SSN
+iscgemsup16958299 | 1916-06-02 13:59:25.95+00 | 7 | mB | 7 km N of Jesús Carranza, Mexico | Con contraparte SSN
+iscgem911923 | 1922-06-12 04:47:43.12+00 | 7 | mw | 111 km SSW of Altata, Mexico | Con contraparte SSN
+iscgem874725 | 1962-05-11 14:11:54.55+00 | 7 | mw | 1 km SSW of Ejido Nuevo, Mexico | Con contraparte SSN
+usp0001mrg | 1982-06-07 10:59:40.16+00 | 7 | ms | 5 km NNW of San Juan Bautista Lo de Soto, Mexico | Con contraparte SSN
+usp000207b | 1983-12-02 03:09:05.66+00 | 7 | mw | 25 km S of Champerico, Guatemala | Con contraparte SSN
+usp0002tcb | 1986-04-30 07:07:18.12+00 | 7 | mw | 41 km SSW of Aguililla, Mexico | Con contraparte SSN
+usp00099y6 | 1999-06-15 20:42:05.93+00 | 7 | mwc | 1 km SE of Texcala, Mexico | Con contraparte SSN
+usp000jhr6 | 2012-04-12 07:15:48.5+00 | 7 | mww | 69 km ENE of San Luis, Mexico | Con contraparte SSN
+us7000f93v | 2021-09-08 01:47:47.437+00 | 7 | mww | Acapulco, Mexico | Con contraparte SSN
+iscgemsup610548601 | 1905-05-09 06:39:49.67+00 | 6.97 | mw | 166 km WSW of Corral del Risco (Punta de Mita), Mexico | Solo USGS
+iscgemsup16957881 | 1905-12-17 05:30:32.21+00 | 6.96 | mw | Revilla Gigedo Islands region | Solo USGS
+iscgem912762 | 1919-04-17 20:53:07.27+00 | 6.96 | mw | 31 km SE of Champerico, Guatemala | Con contraparte SSN
+iscgem910759 | 1925-12-10 14:14:57.87+00 | 6.93 | mw | 4 km NNW of El Palmarcito, Mexico | Con contraparte SSN
+iscgem898976 | 1945-06-27 13:08:25.35+00 | 6.92 | mw | 59 km SW of Bahía de Lobos, Mexico | Con contraparte SSN
+iscgem16958223 | 1912-12-09 08:32:23.06+00 | 6.9 | mw | 33 km WSW of Puerto Madero, Mexico | Con contraparte SSN
+ci3365279 | 1940-05-19 04:36:40.5+00 | 6.9 | mw | The 1940 Imperial Valley, California Earthquake | Con contraparte SSN
+usp0001mrd | 1982-06-07 06:52:37.37+00 | 6.9 | ms | 1 km SE of San Juan Cacahuatepec, Mexico | Con contraparte SSN
+usp0003udb | 1989-04-25 14:29:00.51+00 | 6.9 | mw | 7 km ESE of San Marcos, Mexico | Con contraparte SSN
+usp00069qa | 1994-03-14 20:51:24.96+00 | 6.9 | mwb | 6 km ENE of Rizo de Oro, Mexico | Con contraparte SSN
+usp00081jx | 1997-05-01 11:37:36.15+00 | 6.9 | mwc | 228 km WSW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp000851t | 1997-07-19 14:22:08.75+00 | 6.9 | mwb | 4 km ENE of El Ciruelo, Mexico | Con contraparte SSN
+usp000gzyb | 2009-08-03 17:59:56.17+00 | 6.9 | mwc | 96 km WNW of Bahía de Kino, Mexico | Con contraparte SSN
+usc000rr6a | 2014-07-07 11:23:54.78+00 | 6.9 | mww | 4 km W of Puerto Madero, Mexico | Con contraparte SSN
+us20009mbt | 2017-06-14 07:29:04.39+00 | 6.9 | mww | 2 km SSW of San Pablo, Guatemala | Con contraparte SSN
+iscgem910739 | 1925-11-16 11:55:01.68+00 | 6.89 | mw | 211 km SW of José María Morelos, Mexico | Con contraparte SSN
+iscgemsup16958046 | 1909-07-31 19:18:52.38+00 | 6.88 | mw | 44 km SSE of San Andrés Playa Encantada (El Podrido), Mexico | Solo USGS
+iscgem906276 | 1932-07-07 16:15:54.87+00 | 6.85 | mw | 90 km SW of La Libertad, Mexico | Con contraparte SSN
+iscgem904763 | 1934-01-28 19:10:10.63+00 | 6.85 | mw | near the coast of Guerrero, Mexico | Con contraparte SSN
+iscgem904365 | 1935-06-29 06:48:57.57+00 | 6.85 | mw | 20 km W of La Placita de Morelos, Mexico | Con contraparte SSN
+iscgem897037 | 1949-11-20 07:09:53.62+00 | 6.84 | mw | 52 km SW of Bahía de Kino, Mexico | Solo USGS
+iscgem906304 | 1932-07-25 09:12:51.25+00 | 6.82 | mw | 2 km SW of Tecomán, Mexico | Con contraparte SSN
+iscgem902250 | 1939-12-05 08:30:15.21+00 | 6.82 | mw | 17 km NE of Champerico, Guatemala | Con contraparte SSN
+iscgem907498 | 1930-07-14 22:40:39.67+00 | 6.81 | mw | 8 km NNW of Moyuta, Guatemala | Solo USGS
+iscgem906544 | 1931-01-02 09:49:06.3+00 | 6.81 | mw | 256 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+iscgem906288 | 1932-07-12 19:24:11.16+00 | 6.81 | mw | 79 km SSW of Etchoropo, Mexico | Con contraparte SSN
+iscgem906492 | 1932-12-07 16:22:12.72+00 | 6.8 | mw | 51 km SSW of Cuyutlán, Mexico | Con contraparte SSN
+ci3297521 | 1956-02-09 14:32:41.91+00 | 6.8 | ms | 34km ENE of Maneadero, B.C., MX | Con contraparte SSN
+iscgem17291870 | 1962-05-19 14:58:14.93+00 | 6.8 | mw | 1 km SW of San Isidro Gallinero (El Gallinero), Mexico | Con contraparte SSN
+usp000038k | 1973-08-28 09:50:40+00 | 6.8 | mb | 8 km N of San Felipe Tílpam, Mexico | Con contraparte SSN
+usp0005zpf | 1993-09-03 12:35:00.27+00 | 6.8 | mwb | 38 km SW of Puerto Madero, Mexico | Con contraparte SSN
+usp0007m35 | 1996-07-15 21:23:34.08+00 | 6.8 | mwb | 26 km NNE of Coyuquilla Norte, Mexico | Con contraparte SSN
+usp000b2mv | 2002-04-18 05:02:46.19+00 | 6.8 | mwc | 27 km SSW of Nuxco, Mexico | Con contraparte SSN
+us7000ia36 | 2022-09-22 06:16:09.459+00 | 6.8 | mww | 55 km SSW of Aguililla, Mexico | Con contraparte SSN
+iscgem911521 | 1923-08-28 23:15:13.09+00 | 6.77 | mw | 80 km SSW of El Huitusi, Mexico | Solo USGS
+iscgem767301 | 1972-11-13 04:43:45.34+00 | 6.77 | mw | 70 km SE of Santa Gertrudis Miramar, Mexico | Con contraparte SSN
+iscgem892047 | 1953-09-30 23:04:19.43+00 | 6.75 | mw | 116 km SW of Mazatlán, Mexico | Solo USGS
+iscgem906572 | 1931-01-17 02:50:21.67+00 | 6.74 | mw | 68 km SW of Paredón Colorado, Mexico | Solo USGS
+iscgem16958218 | 1912-11-19 13:55:03.66+00 | 6.73 | mw | 2 km S of San Pedro el Alto, Mexico | Con contraparte SSN
+iscgem16958000 | 1908-10-13 05:06:40.48+00 | 6.72 | mw | 11 km SSE of Hacienda de Cabañas, Mexico | Con contraparte SSN
+iscgem899264 | 1944-01-10 20:09:58.41+00 | 6.71 | mw | 6 km SW of Tenexpa, Mexico | Con contraparte SSN
+iscgem16958197 | 1912-06-12 12:43:26.57+00 | 6.7 | mw | 11 km S of Los Amates, Guatemala | Solo USGS
+iscgem905558 | 1933-05-08 10:33:51.2+00 | 6.7 | mw | 14 km N of San Luis de La Loma, Mexico | Con contraparte SSN
+iscgem851547 | 1965-12-06 11:34:53.4+00 | 6.7 | mw | 219 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem805964 | 1969-08-17 20:15:00.48+00 | 6.7 | mw | 101 km SW of Topolobampo, Mexico | Con contraparte SSN
+usp0003h35 | 1988-06-18 22:49:42.37+00 | 6.7 | mw | 76 km SW of Bahía de Lobos, Mexico | Con contraparte SSN
+usp00062jn | 1993-10-24 07:52:15.63+00 | 6.7 | mwb | 1 km ENE of Jolotichán, Mexico | Con contraparte SSN
+usp0009bed | 1999-07-11 14:14:16.53+00 | 6.7 | mwc | 16 km N of Potrerillos, Honduras | Solo USGS
+usp000gkde | 2008-10-16 19:41:25.72+00 | 6.7 | mwc | 19 km SW of Brisas Barra de Suchiate, Mexico | Con contraparte SSN
+usp000hncm | 2010-10-21 17:53:13.57+00 | 6.7 | mwc | 97 km SSW of El Huitusi, Mexico | Con contraparte SSN
+us20003j4u | 2015-09-13 08:14:08.56+00 | 6.7 | mww | 95 km SW of Topolobampo, Mexico | Con contraparte SSN
+us2000jbub | 2019-02-01 16:14:12.329+00 | 6.7 | mww | 5 km SW of Puerto Madero, Mexico | Con contraparte SSN
+iscgem905953 | 1933-12-13 21:23:45.97+00 | 6.66 | mw | 53 km SSW of El Colomo, Mexico | Solo USGS
+iscgem768538 | 1972-10-20 08:17:47.72+00 | 6.64 | mw | 194 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+iscgem797367 | 1970-04-30 08:33:01.56+00 | 6.63 | mw | 86 km WSW of Aquiles Serdán, Mexico | Con contraparte SSN
+official19030124052700000 | 1903-01-24 05:27:00+00 | 6.6 | ms | Colorado River Delta area, Baja California, Mexico | Solo USGS
+ci3366099 | 1942-10-21 16:22:11.98+00 | 6.6 | mw | The 1942 Fish Creek Mountains, California Earthquake | Solo USGS
+iscgem801757 | 1969-11-01 11:08:23.68+00 | 6.6 | mw | 131 km SW of Empaque Tarriba, Mexico | Con contraparte SSN
+usp0000yks | 1979-01-26 10:04:32+00 | 6.6 | ms | 15 km N of San Luis de La Loma, Mexico | Con contraparte SSN
+usp00072k0 | 1995-08-28 10:46:12.06+00 | 6.6 | mwb | 95 km SW of Etchoropo, Mexico | Con contraparte SSN
+usp0008e1g | 1998-01-10 08:20:05.76+00 | 6.6 | mwc | 10 km SSW of San José El Ídolo, Guatemala | Con contraparte SSN
+usp000e7jp | 2006-01-04 08:32:32.4+00 | 6.6 | mwc | 75 km SSW of Bahía de Kino, Mexico | Con contraparte SSN
+usp000hzf3 | 2011-04-07 13:11:22.4+00 | 6.6 | mww | 7 km SW of Helio García Alfaro, Mexico | Con contraparte SSN
+usb000khbc | 2013-10-19 17:54:54.7+00 | 6.6 | mww | 98 km SW of Etchoropo, Mexico | Con contraparte SSN
+us100047zq | 2015-12-17 19:49:53.05+00 | 6.6 | mww | 4 km W of Manuel Ávila Camacho (Ponte Duro), Mexico | Con contraparte SSN
+us10004g4l | 2016-01-21 18:06:57.65+00 | 6.6 | mww | 203 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+iscgem897657 | 1948-12-04 00:22:48.98+00 | 6.59 | mw | 142 km WNW of Corral del Risco (Punta de Mita), Mexico | Con contraparte SSN
+iscgem895875 | 1950-09-29 06:32:19.26+00 | 6.59 | mw | 222 km WSW of La Cruz de Loreto, Mexico | Con contraparte SSN
+iscgem882086 | 1959-05-24 19:17:41.66+00 | 6.59 | mw | 6 km SSW of San Pedro Coxcaltepec Cántaros, Mexico | Con contraparte SSN
+iscgem913953 | 1915-11-21 00:13:42.98+00 | 6.57 | mw | Baja California-Sonora Border Region, Mexico | Con contraparte SSN
+iscgem913868 | 1916-11-21 06:25:39.86+00 | 6.57 | mw | 99 km SE of Crucecita, Mexico | Solo USGS
+iscgem912214 | 1921-05-01 05:39:10.5+00 | 6.56 | mw | 33 km SSW of Cuyutlán, Mexico | Solo USGS
+iscgem902598 | 1938-07-22 07:48:11.8+00 | 6.56 | mw | 233 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem890578 | 1954-04-29 10:49:32.22+00 | 6.56 | mw | 90 km WNW of Bahía de Kino, Mexico | Solo USGS
+iscgem840559 | 1966-12-10 13:06:34.66+00 | 6.56 | mw | 5 km NNW of Champerico, Guatemala | Solo USGS
+iscgem797298 | 1970-04-29 11:22:35.6+00 | 6.56 | mw | 55 km SW of Puerto Madero, Mexico | Solo USGS
+iscgem895084 | 1951-12-28 09:20:27.31+00 | 6.55 | mw | 10 km SSE of Coacoyulichán, Mexico | Con contraparte SSN
+iscgem908604 | 1928-04-17 03:25:27.95+00 | 6.53 | mw | 10 km NE of San Antonio las Palmas, Mexico | Con contraparte SSN
+iscgem889398 | 1955-04-05 15:09:27.44+00 | 6.53 | mw | 47 km SW of Campo Pesquero el Colorado, Mexico | Con contraparte SSN
+ci3297567 | 1956-02-15 01:20:35.27+00 | 6.52 | ml | 120km ESE of Maneadero, B.C., MX | Solo USGS
+iscgem16958109 | 1910-09-24 03:32:33.23+00 | 6.51 | mw | 4 km ESE of Santa María Jicaltepec, Mexico | Con contraparte SSN
+iscgem900658 | 1941-02-11 14:35:35.22+00 | 6.51 | mw | 115 km S of San Francisco del Mar Viejo, Mexico | Solo USGS
+iscgem881886 | 1959-04-28 11:09:34.06+00 | 6.51 | mw | 9 km W of Brisas Barra de Suchiate, Mexico | Solo USGS
+iscgem865773 | 1964-07-06 02:14:36.94+00 | 6.5 | mw | 95 km SW of Etchoropo, Mexico | Con contraparte SSN
+iscgem844236 | 1966-08-07 17:36:26.23+00 | 6.5 | mw | 6 km S of Golfo de Santa Clara, Mexico | Solo USGS
+iscgem805963 | 1969-08-17 20:13:08.23+00 | 6.5 | mw | 45 km SSW of Topolobampo, Mexico | Con contraparte SSN
+iscgem780731 | 1971-09-30 08:17:59.31+00 | 6.5 | mw | 75 km SW of Bahía de Lobos, Mexico | Con contraparte SSN
+usp0000bxv | 1975-07-08 09:37:27.3+00 | 6.5 | ms | 80 km SW of La Libertad, Mexico | Con contraparte SSN
+usp0001kjv | 1982-04-06 19:56:53.45+00 | 6.5 | ms | 18 km W of Champerico, Guatemala | Con contraparte SSN
+usp0003z0u | 1989-08-29 04:16:23.02+00 | 6.5 | mw | 165 km SW of La Manzanilla, Mexico | Con contraparte SSN
+usp000619m | 1993-09-30 18:27:50.81+00 | 6.5 | mw | 90 km S of San Francisco del Mar Viejo, Mexico | Con contraparte SSN
+usp0006f6f | 1994-07-04 21:36:41.96+00 | 6.5 | mw | 108 km SSW of La Barra de Colotepec, Mexico | Con contraparte SSN
+usp0006pwk | 1994-12-10 16:17:38.51+00 | 6.5 | mwb | 22 km SW of Guayameo, Mexico | Con contraparte SSN
+usp00082pq | 1997-05-22 07:50:53.52+00 | 6.5 | mwc | 5 km ENE of Churumuco de Morelos, Mexico | Con contraparte SSN
+usp0009y65 | 2000-08-09 11:41:47.9+00 | 6.5 | mwc | 24 km NNW of El Habillal, Mexico | Con contraparte SSN
+usp000bdqx | 2002-10-03 16:08:29.62+00 | 6.5 | mwc | 111 km ESE of La Rivera, Mexico | Con contraparte SSN
+usp000fyrt | 2008-02-12 12:50:18.49+00 | 6.5 | mwc | 9 km SSW of General Pascual Fentes, Mexico | Con contraparte SSN
+usp000jc1y | 2011-12-11 01:47:25.56+00 | 6.5 | mww | 6 km SSW of Nuevo Balsas, Mexico | Con contraparte SSN
+usp000jhpj | 2012-04-11 22:55:10.25+00 | 6.5 | mwb | 41 km NW of El Habillal, Mexico | Con contraparte SSN
+usp000jvdf | 2012-11-11 22:14:59.24+00 | 6.5 | mww | 32 km SW of Champerico, Guatemala | Solo USGS
+us7000rm3k | 2026-01-02 13:58:15.741+00 | 6.5 | mww | 0 km W of San Marcos, Mexico | Fuera de cobertura SSN
+iscgem907106 | 1931-11-02 00:32:11.69+00 | 6.48 | mw | 3 km S of Santa Catarina Cuixtla, Mexico | Solo USGS
+iscgem913165 | 1918-06-07 21:27:26.7+00 | 6.47 | mw | 12 km NW of Tumbiscatío de Ruiz, Mexico | Con contraparte SSN
+iscgem902317 | 1938-01-02 22:27:23.38+00 | 6.46 | mw | 14 km S of Santiago Tepextla, Mexico | Solo USGS
+iscgem902480 | 1938-05-11 14:44:51.16+00 | 6.45 | mw | 71 km SSW of Papanoa, Mexico | Solo USGS
+iscgem897137 | 1948-01-06 17:23:26.28+00 | 6.45 | mw | 6 km SSW of El Polvorín, Mexico | Con contraparte SSN
+iscgem889641 | 1955-06-14 06:11:26.55+00 | 6.45 | mw | 208 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem905697 | 1933-07-10 03:22:03.91+00 | 6.44 | mw | 42 km WSW of La Placita de Morelos, Mexico | Solo USGS
+iscgem903291 | 1937-10-05 06:21:24.16+00 | 6.44 | mw | 103 km E of La Playa, Mexico | Solo USGS
+iscgem914003 | 1914-08-08 19:08:52.61+00 | 6.43 | mw | 66 km SSW of Los Pozos, Mexico | Solo USGS
+iscgem912478 | 1920-04-19 21:06:22.81+00 | 6.43 | mw | 7 km W of San Felipe Tejalápam, Mexico | Con contraparte SSN
+iscgem903252 | 1937-09-15 23:48:53.32+00 | 6.43 | mw | 6 km SW of Santiago Atitlán, Guatemala | Solo USGS
+iscgem898984 | 1945-06-30 05:31:21.6+00 | 6.43 | mw | east central Pacific Ocean | Con contraparte SSN
+iscgem897115 | 1949-12-25 22:40:40.08+00 | 6.43 | mw | 46 km SSW of El Naranjo, Mexico | Solo USGS
+ci3297559 | 1956-02-14 18:33:28.32+00 | 6.43 | ml | 129km SE of Maneadero, B.C., MX | Solo USGS
+iscgem905507 | 1933-04-09 03:58:19.34+00 | 6.42 | mw | 86 km SW of La Manzanilla, Mexico | Con contraparte SSN
+ci3362656 | 1934-12-31 18:45:43.92+00 | 6.42 | ml | 5km S of Alberto Oviedo Mota, B.C., MX | Con contraparte SSN
+iscgem798802 | 1970-02-04 05:08:50.04+00 | 6.42 | mw | 131 km S of San Andrés Playa Encantada (El Podrido), Mexico | Con contraparte SSN
+iscgem913044 | 1918-01-25 01:21:03.15+00 | 6.4 | mw | 1 km ESE of Morazán, Guatemala | Solo USGS
+iscgem903399 | 1937-12-22 03:37:21.02+00 | 6.4 | mw | 236 km SSW of Emiliano Zapata, Mexico | Solo USGS
+iscgem892574 | 1952-03-05 15:46:10.55+00 | 6.4 | mw | 84 km E of La Rivera, Mexico | Solo USGS
+iscgem882734 | 1959-08-26 08:25:37.26+00 | 6.4 | mw | Near the coast of Veracruz, Mexico | Con contraparte SSN
+iscgem873551 | 1963-11-18 14:38:29.93+00 | 6.4 | mw | 111 km WSW of La Libertad, Mexico | Con contraparte SSN
+iscgem815444 | 1968-11-28 10:36:07.39+00 | 6.4 | mw | 121 km SSE of Santa Gertrudis Miramar, Mexico | Con contraparte SSN
+usp0000gs7 | 1976-06-07 14:26:39.1+00 | 6.4 | ms | 19 km N of El Súchil, Mexico | Con contraparte SSN
+usp0000tfe | 1978-03-19 01:39:14+00 | 6.4 | ms | 4 km NW of Sabanillas, Mexico | Con contraparte SSN
+ci3352060 | 1979-10-15 23:16:53.91+00 | 6.4 | mw | The 1979 Imperial Valley Earthquake, California-Baja California | Con contraparte SSN
+usp00019aw | 1980-08-09 05:45:09.5+00 | 6.4 | ms | 19 km NNE of Puerto Barrios, Guatemala | Con contraparte SSN
+usp0001ae2 | 1980-10-24 14:53:35.1+00 | 6.4 | mb | 1 km NE of Piaxtla, Mexico | Con contraparte SSN
+usp00025ev | 1984-07-02 04:50:44.13+00 | 6.4 | mw | 1 km E of Chacalapa, Mexico | Solo USGS
+usp00029q7 | 1984-12-02 06:09:44.01+00 | 6.4 | mw | east central Pacific Ocean | Con contraparte SSN
+usp00060mr | 1993-09-19 14:10:56.18+00 | 6.4 | mw | 105 km WSW of Puerto Madero, Mexico | Solo USGS
+usp0006yd5 | 1995-05-31 16:08:40.25+00 | 6.4 | mwb | 236 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+usp00078tr | 1995-12-11 14:09:23.79+00 | 6.4 | mwb | 73 km SW of Emiliano Zapata, Mexico | Con contraparte SSN
+usp0007v87 | 1996-12-31 12:41:42.2+00 | 6.4 | mwc | 4 km SW of El Ramal (Porvenir), Mexico | Con contraparte SSN
+usp0008fbv | 1998-02-03 03:02:00.24+00 | 6.4 | mwb | 2 km E of Benito Juárez, Mexico | Con contraparte SSN
+usp000atn5 | 2001-11-28 14:32:32.72+00 | 6.4 | mwc | 2 km ESE of El Carmen, Mexico | Con contraparte SSN
+usp000awm9 | 2002-01-16 23:09:52.08+00 | 6.4 | mwc | 2 km SW of Las Brisas, Mexico | Con contraparte SSN
+usp000bshh | 2003-03-12 23:41:32.92+00 | 6.4 | mwb | 87 km SW of Paredón Colorado, Mexico | Con contraparte SSN
+usp000ghm1 | 2008-09-24 02:33:05.56+00 | 6.4 | mwc | 196 km SSW of Barra de Navidad, Mexico | Con contraparte SSN
+usp000h1tv | 2009-09-24 07:16:20.26+00 | 6.4 | mwc | 236 km WSW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usb000jkmw | 2013-09-07 00:13:29.57+00 | 6.4 | mww | 7 km ESE of Ignacio López Rayón, Mexico | Con contraparte SSN
+usb000qea2 | 2014-05-08 17:00:14.81+00 | 6.4 | mww | 3 km NNE of Nuxco, Mexico | Con contraparte SSN
+us6000kcnb | 2023-05-17 23:01:59.919+00 | 6.4 | mww | 8 km SE of Canillá, Guatemala | Solo USGS
+us7000k9f0 | 2023-06-18 20:30:21.227+00 | 6.4 | mww | Gulf of California | Con contraparte SSN
+us6000my20 | 2024-05-12 11:39:12.718+00 | 6.4 | mww | 28 km WSW of Brisas Barra de Suchiate, Mexico | Con contraparte SSN
+us7000t1cc | 2026-07-17 15:20:06.584+00 | 6.4 | mww | 96 km SW of Puerto Madero, Mexico | Fuera de cobertura SSN
+iscgem851606 | 1965-12-09 06:07:49.64+00 | 6.39 | mw | 4 km WNW of Las Compuertas, Mexico | Con contraparte SSN
+iscgem912764 | 1919-04-18 21:01:00.43+00 | 6.38 | mw | 262 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem905954 | 1933-12-14 07:16:36.33+00 | 6.38 | mw | 6 km NE of Aquila, Mexico | Solo USGS
+iscgem890627 | 1954-05-05 13:09:53.36+00 | 6.38 | mw | 45 km NNE of Santa Rosalía, Mexico | Solo USGS
+iscgem910594 | 1925-07-07 14:12:30.06+00 | 6.37 | mw | 179 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem906570 | 1931-01-16 19:19:59.2+00 | 6.37 | mw | 2 km NNW of San Marcial Ozolotepec, Mexico | Solo USGS
+iscgem910918 | 1924-04-21 20:00:59.14+00 | 6.36 | mw | 4 km NNW of San Lucas, Mexico | Solo USGS
+iscgem899888 | 1943-06-15 18:21:47.37+00 | 6.36 | mw | 82 km SW of Puerto Madero, Mexico | Solo USGS
+iscgem891170 | 1954-10-17 22:57:23.01+00 | 6.36 | mw | 50 km SW of Rodolfo Sánchez Taboada, Mexico | Solo USGS
+iscgem914075 | 1913-06-14 08:37:04.54+00 | 6.35 | mw | 29 km SSE of El Carrizal, Mexico | Solo USGS
+iscgem907769 | 1930-11-28 07:32:55.35+00 | 6.35 | mw | 199 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgemsup899265 | 1944-01-10 20:33:21.16+00 | 6.35 | mw | 96 km SSW of Tetitlán, Mexico | Solo USGS
+iscgem910636 | 1925-08-07 07:47:54.32+00 | 6.33 | mw | 23 km N of Aratichanguío, Mexico | Con contraparte SSN
+ci3362651 | 1934-12-30 13:52:02.69+00 | 6.33 | ml | 24km SSE of Estacion Coahuila, B.C., MX | Solo USGS
+iscgem912397 | 1920-01-04 04:22:16.88+00 | 6.32 | mw | 5 km NE of Ejido la Piña (Maromilla), Mexico | Con contraparte SSN
+iscgem905174 | 1934-09-15 06:56:56.43+00 | 6.31 | mw | 10 km ESE of Mascota, Mexico | Solo USGS
+iscgem905298 | 1934-12-03 02:38:31.81+00 | 6.31 | mw | 5 km W of San Agustín, Honduras | Solo USGS
+iscgem901399 | 1940-06-03 18:05:27+00 | 6.31 | mw | 45 km SSW of Campo Pesquero el Colorado, Mexico | Solo USGS
+iscgem898384 | 1946-05-09 23:34:29.69+00 | 6.31 | mw | 172 km ESE of La Playa, Mexico | Solo USGS
+iscgem898391 | 1946-05-15 22:10:39.77+00 | 6.31 | mw | 15 km SW of Puerto Ángel, Mexico | Solo USGS
+iscgem893693 | 1952-11-07 20:55:05.95+00 | 6.31 | mw | 56 km NE of Loreto, Mexico | Solo USGS
+iscgem890659 | 1954-05-13 14:46:39.81+00 | 6.31 | mw | 6 km ESE of San Pedro Quiatoni, Mexico | Solo USGS
+iscgem884174 | 1958-04-12 11:47:06.11+00 | 6.31 | mw | 75 km NE of Loreto, Mexico | Solo USGS
+official19020118232300000 | 1902-01-18 23:23:00+00 | 6.3 | ms | Near Quetzaltenango, Guatemala | Solo USGS
+iscgem913674 | 1917-10-19 16:37:11.57+00 | 6.3 | mw | 111 km S of San Mateo del Mar, Mexico | Solo USGS
+iscgem907049 | 1931-10-01 11:45:41.31+00 | 6.3 | mw | 112 km E of El Rosario de Arriba, Mexico | Solo USGS
+iscgem898054 | 1947-10-03 23:32:17.11+00 | 6.3 | mw | 16 km ENE of Poturo, Mexico | Solo USGS
+iscgem898151 | 1947-11-21 03:54:14.34+00 | 6.3 | mw | 270 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem865760 | 1964-07-05 19:07:58.19+00 | 6.3 | mw | 85 km SW of Etchoropo, Mexico | Solo USGS
+usp00006kc | 1974-05-31 14:04:59.9+00 | 6.3 | ms | 78 km W of Bahía de Lobos, Mexico | Con contraparte SSN
+usp00011fr | 1979-06-22 06:30:54.3+00 | 6.3 | mb | 13 km NE of Santa María Chimalapa, Mexico | Con contraparte SSN
+ci9730174 | 1980-06-09 03:28:19.14+00 | 6.3 | mw | 5km SE of Alberto Oviedo Mota, B.C., MX | Con contraparte SSN
+usp0001shv | 1983-01-24 08:17:39.61+00 | 6.3 | mb | 5 km SW of Salina Cruz, Mexico | Con contraparte SSN
+usp0001yda | 1983-09-15 10:39:02.39+00 | 6.3 | mw | 4 km WNW of San Pedro Buenavista, Mexico | Con contraparte SSN
+usp00026wr | 1984-08-31 19:46:03.93+00 | 6.3 | mw | 9 km ENE of Monterrey, Mexico | Con contraparte SSN
+usp0004k1t | 1991-01-01 00:06:31.4+00 | 6.3 | mw | 172 km SSW of Emiliano Zapata, Mexico | Con contraparte SSN
+usp00058dy | 1992-05-30 16:30:01.95+00 | 6.3 | mw | 62 km WSW of Puerto Madero, Mexico | Con contraparte SSN
+usp0006cyv | 1994-05-23 01:41:42.29+00 | 6.3 | mw | 4 km W of San Cristóbal, Mexico | Con contraparte SSN
+usp0008phb | 1998-06-07 23:20:13.96+00 | 6.3 | mwb | 2 km NNE of Cabeza de Toro, Mexico | Con contraparte SSN
+usp0009a9e | 1999-06-21 17:43:04.52+00 | 6.3 | mwc | 20 km E of Coahuayutla de Guerrero, Mexico | Con contraparte SSN
+usp0009pmv | 2000-03-12 22:21:30.47+00 | 6.3 | mwc | 3 km ESE of Plan de Ayala, Mexico | Con contraparte SSN
+usp000af7k | 2001-05-20 04:21:43.82+00 | 6.3 | mwc | 33 km SW of El Colomo, Mexico | Con contraparte SSN
+usp000gwt5 | 2009-05-03 16:21:45.27+00 | 6.3 | mwc | 5 km S of San Lucas Tolimán, Guatemala | Con contraparte SSN
+usp000heqj | 2010-06-30 07:22:27.69+00 | 6.3 | mwc | 2 km ESE of San Agustín Chayuco, Mexico | Con contraparte SSN
+usp000ja6t | 2011-11-01 12:32:00.43+00 | 6.3 | mww | Revilla Gigedo Islands region | Con contraparte SSN
+usp000jsz4 | 2012-09-25 23:45:24.94+00 | 6.3 | mww | 59 km NNE of La Paz, Mexico | Con contraparte SSN
+usb000ry8m | 2014-07-29 10:46:14.7+00 | 6.3 | mww | 2 km SE of Santa Teresa, Mexico | Con contraparte SSN
+us200062i1 | 2016-06-07 10:51:37.72+00 | 6.3 | mww | 106 km SSW of Barra de Navidad, Mexico | Con contraparte SSN
+us2000cl83 | 2018-01-19 16:17:44.72+00 | 6.3 | mww | 79 km NNE of Loreto, Mexico | Con contraparte SSN
+us7000kfnc | 2023-07-14 09:29:00.404+00 | 6.3 | mww | Offshore Chiapas, Mexico | Con contraparte SSN
+iscgem818550 | 1968-07-02 03:44:52.43+00 | 6.29 | mw | 12 km W of Pueblo Viejo, Mexico | Con contraparte SSN
+ushis451 | 1906-04-19 00:30:00+00 | 6.28 | mw | The 1906 Imperial Valley, California Earthquake | Solo USGS
+iscgem913426 | 1917-03-06 03:05:58.96+00 | 6.28 | mw | 127 km SSE of El Coyul, Mexico | Solo USGS
+iscgem906944 | 1931-08-16 11:40:26.25+00 | 6.28 | mw | The 1931 Valentine, Texas Earthquake | Solo USGS
+iscgem900540 | 1942-11-12 04:55:31.31+00 | 6.28 | mw | 5 km NE of General Pascual Fentes, Mexico | Con contraparte SSN
+iscgem899431 | 1944-06-16 21:51:34.39+00 | 6.28 | mw | 73 km SW of Barra de Navidad, Mexico | Solo USGS
+iscgem908949 | 1928-11-01 04:12:54.86+00 | 6.27 | mw | 17 km NNE of Parral, Mexico | Con contraparte SSN
+iscgem908271 | 1929-08-17 23:40:53.87+00 | 6.27 | mw | 7 km SSE of Ometepec, Mexico | Solo USGS
+iscgem912633 | 1920-10-08 16:50:50.99+00 | 6.26 | mw | 9 km S of El Zapotal, Mexico | Solo USGS
+iscgem912178 | 1921-03-06 07:25:13.08+00 | 6.26 | mw | 40 km SW of Etchoropo, Mexico | Solo USGS
+iscgem910663 | 1925-08-29 22:36:44.34+00 | 6.26 | mw | 74 km E of Mulegé, Mexico | Solo USGS
+iscgem897437 | 1948-07-16 07:12:24.86+00 | 6.25 | mw | 13 km SE of Río Bravo, Guatemala | Solo USGS
+iscgem913027 | 1918-01-04 04:32:43.75+00 | 6.23 | mw | 11 km ESE of El Chol, Guatemala | Solo USGS
+iscgem912952 | 1919-09-15 17:31:15.25+00 | 6.23 | mw | 78 km NW of Corral del Risco (Punta de Mita), Mexico | Solo USGS
+iscgem908489 | 1928-02-10 04:38:38.61+00 | 6.22 | mw | 9 km ENE of Tehuitzingo, Mexico | Con contraparte SSN
+iscgem900995 | 1941-09-13 18:14:55.95+00 | 6.22 | mw | 211 km WSW of Emiliano Zapata, Mexico | Solo USGS
+iscgem892078 | 1953-10-13 08:53:53.84+00 | 6.21 | mw | 124 km W of La Libertad, Mexico | Solo USGS
+iscgem895957 | 1950-10-21 09:43:01.04+00 | 6.2 | mw | 232 km SSW of Barra de Navidad, Mexico | Con contraparte SSN
+iscgem895968 | 1950-10-23 17:48:00.16+00 | 6.2 | mw | 26 km ESE of Champerico, Guatemala | Solo USGS
+ci3297529 | 1956-02-09 15:24:24.16+00 | 6.2 | ml | 66km ESE of Maneadero, B.C., MX | Solo USGS
+usp0000as4 | 1975-04-23 11:14:48+00 | 6.2 | ms | 18 km SSW of Marquelia, Mexico | Con contraparte SSN
+usp00036nt | 1987-07-15 07:16:13.55+00 | 6.2 | mw | 2 km NNW of San Pedro Coxcaltepec Cántaros, Mexico | Con contraparte SSN
+usp0003a4k | 1987-11-14 22:23:00.09+00 | 6.2 | mw | Revilla Gigedo Islands region | Con contraparte SSN
+usp0004t92 | 1991-06-22 00:30:26.48+00 | 6.2 | mw | 101 km SW of Altata, Mexico | Con contraparte SSN
+usp0004wrv | 1991-09-18 09:48:13.11+00 | 6.2 | mw | 4 km SE of Patzún, Guatemala | Solo USGS
+usp0006zy0 | 1995-06-30 11:58:56.88+00 | 6.2 | mw | 60 km N of La Paz, Mexico | Con contraparte SSN
+usp0007dw5 | 1996-02-25 09:17:57.04+00 | 6.2 | mwb | 7 km SE of Santa María Chico Ometepec, Mexico | Con contraparte SSN
+usp0009hxp | 1999-11-21 06:46:19.24+00 | 6.2 | mwc | 242 km SW of La Cruz de Loreto, Mexico | Solo USGS
+usp000ae6h | 2001-04-29 21:26:54.54+00 | 6.2 | mwc | 45 km SSW of El Naranjo, Mexico | Con contraparte SSN
+usp000du0j | 2005-06-27 11:35:45.6+00 | 6.2 | mwb | 236 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp000gzyf | 2009-08-03 18:40:50.1+00 | 6.2 | mwc | 97 km N of San Luis, Mexico | Con contraparte SSN
+usp000hjp2 | 2010-08-24 02:11:59.09+00 | 6.2 | mwc | 226 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp000jdt7 | 2012-01-21 18:47:11.56+00 | 6.2 | mww | 46 km SW of El Arenal, Mexico | Con contraparte SSN
+usb000fshy | 2013-03-25 23:02:12.77+00 | 6.2 | mww | 3 km NW of Fraijanes, Guatemala | Con contraparte SSN
+usb000j83t | 2013-08-21 12:38:29.7+00 | 6.2 | mww | 5 km ESE of Barrio Nuevo de los Muertos, Mexico | Con contraparte SSN
+usc000r9g2 | 2014-05-31 11:53:46.47+00 | 6.2 | mww | 250 km WSW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usb000sa0z | 2014-09-06 19:22:59.04+00 | 6.2 | mww | 217 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usc000tsak | 2015-02-22 14:23:12.72+00 | 6.2 | mww | 207 km WSW of José María Morelos, Mexico | Con contraparte SSN
+us7000gl8w | 2022-02-16 07:12:22.847+00 | 6.2 | mww | 12 km WSW of Nueva Concepción, Guatemala | Solo USGS
+us7000irjd | 2022-11-22 16:39:05.789+00 | 6.2 | mww | 28 km SW of Las Brisas, Mexico | Con contraparte SSN
+us7000n0ka | 2024-07-21 02:53:48.91+00 | 6.2 | mww | 6 km E of Jalapa, Guatemala | Solo USGS
+us6000pjig | 2025-01-12 08:32:49.944+00 | 6.2 | mww | 18 km SE of Aquila, Mexico | Con contraparte SSN
+iscgem906064 | 1932-03-14 04:06:04.36+00 | 6.19 | mw | 176 km SE of La Playa, Mexico | Solo USGS
+iscgem887419 | 1957-10-24 21:44:32.85+00 | 6.19 | mw | 91 km SSW of Topolobampo, Mexico | Solo USGS
+iscgem907993 | 1929-04-07 19:32:13.66+00 | 6.17 | mw | 144 km SSE of El Carrizal, Mexico | Solo USGS
+iscgem844633 | 1966-08-18 10:33:16.67+00 | 6.17 | mw | 14 km WSW of Retalhuleu, Guatemala | Solo USGS
+iscgem824353 | 1968-04-26 17:48:00.87+00 | 6.17 | mw | 5 km ENE of Aquila, Mexico | Solo USGS
+iscgemsup16958158 | 1911-08-27 10:59:12.21+00 | 6.16 | mw | 1 km NE of Huazulco, Mexico | Solo USGS
+iscgem912711 | 1919-01-17 11:49:53.29+00 | 6.16 | mw | 101 km SSW of San Andrés Playa Encantada (El Podrido), Mexico | Solo USGS
+iscgem912463 | 1920-03-23 15:21:52.36+00 | 6.16 | mw | 18 km WNW of Monterrey, Mexico | Solo USGS
+iscgem909238 | 1927-05-09 20:05:52.5+00 | 6.16 | mw | 7 km NW of Jacaltenango, Guatemala | Solo USGS
+iscgem907483 | 1930-07-07 13:33:12.57+00 | 6.16 | mw | 6 km W of Santa María Ixhuatán, Guatemala | Solo USGS
+iscgem906360 | 1932-09-08 01:41:08.84+00 | 6.16 | mw | 58 km SSW of Cuyutlán, Mexico | Solo USGS
+iscgem903157 | 1937-07-11 17:19:32.34+00 | 6.16 | mw | 287 km SSE of Cabo San Lucas, Mexico | Solo USGS
+iscgem900125 | 1943-12-08 19:38:55.32+00 | 6.15 | mw | 128 km SSW of Doctor Belisario Domínguez (La Barra), Mexico | Solo USGS
+iscgem887794 | 1956-01-08 07:11:30.99+00 | 6.15 | mw | 2 km E of San Marcos, Mexico | Solo USGS
+iscgem906600 | 1931-01-29 17:10:17.17+00 | 6.14 | mw | 128 km SSE of Puerto Ángel, Mexico | Solo USGS
+iscgem906457 | 1932-11-17 06:02:55.65+00 | 6.14 | mw | 42 km SW of Cerro de Ortega, Mexico | Solo USGS
+iscgem873576 | 1963-11-23 07:50:48.82+00 | 6.14 | mw | 118 km W of La Libertad, Mexico | Solo USGS
+iscgem908443 | 1928-01-01 09:25:54.94+00 | 6.13 | mw | 32 km SW of Barra de Tecoanapa, Mexico | Solo USGS
+iscgem908323 | 1929-09-27 23:16:16.48+00 | 6.13 | mw | 63 km SSW of El Huitusi, Mexico | Solo USGS
+iscgem905238 | 1934-10-29 02:34:47.72+00 | 6.13 | mw | 92 km W of El Aguajito, Mexico | Solo USGS
+iscgem903293 | 1937-10-06 09:47:18.61+00 | 6.13 | mw | 8 km S of Valle de Vázquez, Mexico | Con contraparte SSN
+iscgem900515 | 1942-10-28 10:44:43.66+00 | 6.13 | mw | 84 km S of Sector H Tres, Mexico | Solo USGS
+iscgem896327 | 1949-02-14 18:07:27.94+00 | 6.13 | mw | 258 km SSW of Barra de Navidad, Mexico | Solo USGS
+iscgem908595 | 1928-04-13 23:16:19.14+00 | 6.12 | mw | 106 km SSE of El Carrizal, Mexico | Solo USGS
+iscgem903763 | 1936-07-31 17:41:12.58+00 | 6.12 | mw | 28 km NE of Melitón Albáñez Domínguez, Mexico | Solo USGS
+iscgem903417 | 1937-12-31 17:41:28.99+00 | 6.12 | mw | 7 km WNW of El Carrizo, Mexico | Solo USGS
+iscgem902554 | 1938-06-28 19:17:46.43+00 | 6.12 | mw | 7 km W of Acapetlahuaya, Mexico | Solo USGS
+iscgem899852 | 1943-05-26 10:31:28.27+00 | 6.12 | mw | 255 km SSW of Barra de Navidad, Mexico | Solo USGS
+iscgem896084 | 1950-11-17 19:28:22.34+00 | 6.12 | mw | 9 km SE of Hacienda de Cabañas, Mexico | Con contraparte SSN
+iscgem885682 | 1958-12-10 21:49:25.42+00 | 6.12 | mw | 98 km NE of Los Barriles, Mexico | Solo USGS
+iscgem903999 | 1936-12-25 20:04:10.22+00 | 6.11 | mw | 127 km SSW of Barra de Navidad, Mexico | Solo USGS
+iscgemsup912840 | 1919-07-09 19:19:51.45+00 | 6.1 | mw | 202 km SW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem898152 | 1947-11-21 04:17:46.35+00 | 6.1 | mw | 216 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+usp000008d | 1973-01-22 00:37:58+00 | 6.1 | ms | 73 km SSW of Barra de Navidad, Mexico | Solo USGS
+usp000051m | 1974-01-26 05:35:33.6+00 | 6.1 | ms | 10 km E of Aquila, Mexico | Con contraparte SSN
+usp00009b0 | 1974-12-31 20:21:09+00 | 6.1 | ms | 20 km SSE of Champerico, Guatemala | Con contraparte SSN
+usp0001amq | 1980-11-01 22:52:19.6+00 | 6.1 | ms | 256 km WSW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp0001v6w | 1983-05-09 20:09:15.4+00 | 6.1 | ms | Revilla Gigedo Islands region | Con contraparte SSN
+usp0002221 | 1984-02-17 20:33:42.22+00 | 6.1 | mw | 268 km SSE of Cabo San Lucas, Mexico | Con contraparte SSN
+usp000284e | 1984-10-13 17:18:13.83+00 | 6.1 | mw | 115 km SW of Doctor Belisario Domínguez (La Barra), Mexico | Solo USGS
+usp00030py | 1986-12-07 16:56:36.3+00 | 6.1 | mw | 225 km SW of La Cruz de Loreto, Mexico | Solo USGS
+usp0003380 | 1987-03-12 12:18:11.97+00 | 6.1 | mw | 68 km S of San Francisco del Mar Viejo, Mexico | Solo USGS
+usp0003zp6 | 1989-09-16 23:20:53.22+00 | 6.1 | mw | 4 km W of Nueva Palestina, Mexico | Con contraparte SSN
+usp00046pp | 1990-03-16 15:52:42.63+00 | 6.1 | mw | 72 km SSW of El Huitusi, Mexico | Con contraparte SSN
+usp0005stk | 1993-05-15 03:12:32.72+00 | 6.1 | mw | 1 km ENE of Ometepec, Mexico | Solo USGS
+usp00078u8 | 1995-12-11 19:44:09.21+00 | 6.1 | mw | 106 km SSW of Emiliano Zapata, Mexico | Con contraparte SSN
+usp00084fp | 1997-07-06 20:13:37.03+00 | 6.1 | mwb | 30 km NNW of Baja Mar, Honduras | Solo USGS
+usp0008gv3 | 1998-03-03 02:24:43.88+00 | 6.1 | mwc | 9 km SSW of San José El Ídolo, Guatemala | Solo USGS
+usp00097dr | 1999-05-05 22:41:30.17+00 | 6.1 | mwc | 197 km SW of Manuel Ávila Camacho (Ponte Duro), Mexico | Con contraparte SSN
+usp00097mc | 1999-05-08 22:12:45.51+00 | 6.1 | mwb | 9 km SSW of Champerico, Guatemala | Solo USGS
+usp000a5fv | 2000-12-04 04:43:09.59+00 | 6.1 | mwb | 104 km SW of El Palmarcito, Mexico | Solo USGS
+usp000astb | 2001-11-13 09:47:36.54+00 | 6.1 | mwc | 109 km SW of Barrón, Mexico | Con contraparte SSN
+usp000bxhk | 2003-05-19 16:27:10.2+00 | 6.1 | mwb | 201 km SSW of Barra de Navidad, Mexico | Con contraparte SSN
+usp000cgt8 | 2004-01-01 23:31:50.05+00 | 6.1 | mwc | 6 km SW of Petatlán, Mexico | Con contraparte SSN
+usp000djd5 | 2005-03-17 13:37:37.11+00 | 6.1 | mwb | 10 km NE of San Bartolo, Guatemala | Con contraparte SSN
+usp000eqqe | 2006-08-11 14:30:40.15+00 | 6.1 | mwb | 10 km NW of Zirándaro de los Chávez, Mexico | Con contraparte SSN
+usp000ffjx | 2007-07-06 01:09:19+00 | 6.1 | mwc | 6 km N of Lázaro Cárdenas, Mexico | Con contraparte SSN
+usp000fm5s | 2007-09-01 19:14:22.64+00 | 6.1 | mwc | 100 km SW of Topolobampo, Mexico | Con contraparte SSN
+usp000jvmk | 2012-11-15 09:20:21.91+00 | 6.1 | mww | 8 km N of San José Poliutla, Mexico | Con contraparte SSN
+usb000sjt0 | 2014-10-08 02:40:53.11+00 | 6.1 | mww | 96 km SSW of Altata, Mexico | Con contraparte SSN
+us2000atjv | 2017-09-23 12:53:01.48+00 | 6.1 | mww | 7 km NNE of Ixtepec, Mexico | Con contraparte SSN
+us70009n5p | 2020-05-22 08:46:06.973+00 | 6.1 | mww | 173 km ESE of La Playa, Mexico | Con contraparte SSN
+us7000imgl | 2022-11-04 10:02:46.346+00 | 6.1 | mww | 82 km SSW of Bahía de Kino, Mexico | Con contraparte SSN
+us7000luai | 2024-01-27 05:52:48.419+00 | 6.1 | mww | 15 km W of Taxisco, Guatemala | Solo USGS
+iscgem908876 | 1928-09-01 23:53:51.27+00 | 6.09 | mw | 106 km SSE of Crucecita, Mexico | Solo USGS
+iscgemsup891181 | 1954-10-21 06:51:52.82+00 | 6.09 | mw | 7 km S of Guazacapán, Guatemala | Solo USGS
+ci3298562 | 1954-11-12 12:26:53.75+00 | 6.09 | ml | 30km ENE of Ensenada, B.C., MX | Solo USGS
+iscgemsup909038 | 1927-01-01 09:13:36.77+00 | 6.08 | mw | 49 km SSE of Rumorosa, Mexico | Solo USGS
+iscgem906116 | 1932-04-24 06:10:55.07+00 | 6.08 | mw | 12 km WNW of Ciudad Constitución, Mexico | Solo USGS
+iscgem890309 | 1954-02-05 15:18:04.88+00 | 6.08 | mw | 1 km N of Misija, Mexico | Solo USGS
+iscgem886359 | 1957-04-10 05:12:10.47+00 | 6.08 | mw | 81 km S of Santa María Chico Ometepec, Mexico | Con contraparte SSN
+iscgem878462 | 1960-03-06 04:11:58.51+00 | 6.08 | mw | 92 km SSW of Altata, Mexico | Solo USGS
+iscgem907771 | 1930-11-30 21:30:42.18+00 | 6.07 | mw | 214 km SW of Emiliano Zapata, Mexico | Solo USGS
+iscgem906781 | 1931-05-16 20:47:38.59+00 | 6.07 | mw | 10 km WSW of Villa Sola de Vega, Mexico | Solo USGS
+iscgem906877 | 1931-07-17 09:13:52.05+00 | 6.07 | mw | 6 km NW of San Baltazar Loxicha, Mexico | Solo USGS
+iscgem900565 | 1942-11-25 01:18:02.7+00 | 6.07 | mw | 5 km ESE of El Carrizo, Mexico | Solo USGS
+iscgem897438 | 1948-07-16 07:19:39.16+00 | 6.07 | mw | 7 km S of Santa Bárbara, Guatemala | Solo USGS
+iscgemsup913552 | 1917-06-29 16:06:44.07+00 | 6.06 | mw | Revilla Gigedo Islands region | Solo USGS
+iscgem777120 | 1972-01-22 13:08:47.67+00 | 6.06 | mw | 8 km SW of La Gomera, Guatemala | Solo USGS
+iscgem906201 | 1932-06-05 09:04:45.37+00 | 6.05 | mw | 12 km SE of Barra de Navidad, Mexico | Solo USGS
+ci3365515 | 1940-12-07 22:17:00+00 | 6.05 | ml | 126km S of Estacion Coahuila, B.C., MX | Solo USGS
+iscgemsup898977 | 1945-06-27 18:08:12.23+00 | 6.05 | mw | 73 km E of Mulegé, Mexico | Solo USGS
+iscgem817353 | 1968-09-25 10:38:39.48+00 | 6.05 | mw | 11 km SSE of Nueva Independencia, Mexico | Solo USGS
+iscgem910763 | 1925-12-11 01:27:36.25+00 | 6.04 | mw | 4 km S of Santo Domingo de las Palmas, Mexico | Solo USGS
+iscgem909834 | 1926-05-11 11:20:24.69+00 | 6.04 | mw | 76 km SSW of Barra de Navidad, Mexico | Solo USGS
+iscgem906767 | 1931-05-09 10:34:45.68+00 | 6.04 | mw | 67 km WSW of Altata, Mexico | Solo USGS
+iscgem907095 | 1931-10-26 04:25:06.47+00 | 6.04 | mw | 132 km ESE of La Playa, Mexico | Solo USGS
+iscgem902277 | 1939-12-22 06:59:21.35+00 | 6.04 | mw | 131 km WSW of La Libertad, Mexico | Solo USGS
+iscgem899032 | 1945-08-10 11:20:20.19+00 | 6.04 | mw | 5 km W of Joconal, Honduras | Solo USGS
+iscgem876667 | 1961-05-31 14:17:43.47+00 | 6.04 | mw | 106 km W of La Libertad, Mexico | Solo USGS
+iscgem911924 | 1922-06-12 10:42:42.97+00 | 6.02 | mw | 170 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem910982 | 1924-06-04 16:09:51.46+00 | 6.02 | mw | 23 km SW of Manuel Ávila Camacho (Ponte Duro), Mexico | Solo USGS
+iscgemsup843852 | 1966-09-25 06:02:29.78+00 | 6.02 | mw | 9 km WNW of Placeres del Oro, Mexico | Solo USGS
+iscgem811200 | 1969-03-21 04:56:18.74+00 | 6.02 | mw | 47 km ENE of San Felipe, Mexico | Solo USGS
+iscgem907899 | 1929-02-13 22:13:41.16+00 | 6.01 | mw | 15 km W of Puerto Madero, Mexico | Solo USGS
+iscgem905511 | 1933-04-09 21:03:47.82+00 | 6.01 | mw | 177 km WSW of La Cruz de Loreto, Mexico | Solo USGS
+iscgem903256 | 1937-09-20 07:03:51.33+00 | 6.01 | mw | 103 km SSW of Emiliano Zapata, Mexico | Solo USGS
+iscgem900710 | 1941-03-15 05:46:25.38+00 | 6.01 | mw | 30 km ESE of San Luis, Mexico | Solo USGS
+iscgemsup898887 | 1945-04-15 19:50:47.43+00 | 6.01 | mw | 162 km SW of Los Pozos, Mexico | Solo USGS
+iscgem889142 | 1955-01-20 03:48:52.77+00 | 6.01 | mw | off the coast of Michoacan, Mexico | Solo USGS
+iscgemsup889399 | 1955-04-05 16:16:37.52+00 | 6.01 | mw | 58 km WSW of Campo Pesquero el Colorado, Mexico | Solo USGS
+iscgem881262 | 1959-01-24 19:42:25.28+00 | 6.01 | mw | 51 km SSW of Puerto Madero, Mexico | Solo USGS
+iscgem810035 | 1969-04-21 02:19:06.98+00 | 6.01 | mw | 9 km NE of La Gomera, Guatemala | Solo USGS
+iscgem806205 | 1969-08-22 10:04:38.77+00 | 6.01 | mw | 49 km WSW of El Pescadero, Mexico | Solo USGS
+ushis571 | 1915-06-23 03:59:00+00 | 6 | mw | The 1915 Imperial Valley, California Earthquakes (First Major Event) | Solo USGS
+iscgem905683 | 1933-07-09 05:34:22.13+00 | 6 | mw | 180 km SSW of Barra de Navidad, Mexico | Solo USGS
+iscgem904715 | 1935-12-21 11:51:11.24+00 | 6 | mw | 74 km SW of Puerto Madero, Mexico | Solo USGS
+iscgem885060 | 1958-08-30 18:38:24.36+00 | 6 | mw | 61 km ENE of Santa Rosalía, Mexico | Solo USGS
+iscgem878707 | 1960-03-31 19:56:18.93+00 | 6 | mw | 93 km W of Las Grullas Margen Derecha, Mexico | Solo USGS
+iscgem860614 | 1965-02-27 07:46:27.72+00 | 6 | mw | 71 km SSW of Bahía de Kino, Mexico | Solo USGS
+iscgem847550 | 1966-05-18 07:32:05.48+00 | 6 | mw | 86 km SSW of Topolobampo, Mexico | Solo USGS
+iscgem788372 | 1971-01-19 03:16:56.17+00 | 6 | mw | 93 km ENE of La Rivera, Mexico | Solo USGS
+iscgem786128 | 1971-03-03 14:46:31.88+00 | 6 | mw | 71 km W of Las Grullas Margen Derecha, Mexico | Solo USGS
+usp00003v6 | 1973-10-18 10:49:37.5+00 | 6 | mb | 1 km SW of Emiliano Zapata, Mexico | Solo USGS
+usp0001dzb | 1981-06-01 15:12:46.76+00 | 6 | ms | 217 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp00021vn | 1984-02-10 16:51:20.89+00 | 6 | mw | 64 km SSW of Bahía de Kino, Mexico | Con contraparte SSN
+usp0002jsu | 1985-09-15 07:57:53.59+00 | 6 | mw | 13 km SW of San Juan de los Cues, Mexico | Con contraparte SSN
+usp0002vr7 | 1986-07-05 22:09:36.95+00 | 6 | mw | 13 km NNW of El Triunfo, Mexico | Con contraparte SSN
+usp0002yc2 | 1986-09-25 06:15:54.83+00 | 6 | mw | 150 km SW of Empaque Tarriba, Mexico | Con contraparte SSN
+usp00043y3 | 1990-01-05 18:27:00.12+00 | 6 | mw | 189 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp00049zs | 1990-05-31 07:35:27.01+00 | 6 | mw | 7 km NE of Nuxco, Mexico | Con contraparte SSN
+usp0005stj | 1993-05-15 03:09:38.19+00 | 6 | mwb | 2 km SSW of Ometepec, Mexico | Con contraparte SSN
+usp000602z | 1993-09-10 18:58:57.02+00 | 6 | mw | 50 km SW of Puerto Madero, Mexico | Solo USGS
+usp00063mg | 1993-11-13 00:16:49.01+00 | 6 | mwb | 18 km SW of Montecillos, Mexico | Con contraparte SSN
+usp0006ax2 | 1994-04-10 17:36:57.16+00 | 6 | mw | 3 km E of Pajapita, Guatemala | Con contraparte SSN
+usp000730r | 1995-09-06 22:48:49.6+00 | 6 | mwb | 119 km SW of Manuel Ávila Camacho (Ponte Duro), Mexico | Con contraparte SSN
+usp000751d | 1995-10-12 16:52:53+00 | 6 | mw | 13 km SSE of Cuyutlán, Mexico | Con contraparte SSN
+usp0008crc | 1997-12-16 11:48:29.81+00 | 6 | mwc | 46 km SSW of Barra de Tecoanapa, Mexico | Con contraparte SSN
+usp0008knk | 1998-04-20 22:59:14.77+00 | 6 | mwb | 17 km ENE of Aratichanguío, Mexico | Con contraparte SSN
+usp000a7z5 | 2001-01-19 01:12:52.08+00 | 6 | mwc | 6 km NNE of Hidalgo, Mexico | Con contraparte SSN
+usp000c2rt | 2003-07-17 19:57:13.77+00 | 6 | mwc | 241 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp000c5vz | 2003-08-25 06:28:35.18+00 | 6 | mwc | 5 km SSW of La Gomera, Guatemala | Con contraparte SSN
+usp000edn5 | 2006-04-04 02:30:28.39+00 | 6 | mwc | 215 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+usp000f6m4 | 2007-03-13 02:59:04.4+00 | 6 | mwb | 85 km ENE of Loreto, Mexico | Con contraparte SSN
+usp000f9kc | 2007-04-13 05:42:23.03+00 | 6 | mwb | 5 km SE of El Paraíso, Mexico | Con contraparte SSN
+usp000gyws | 2009-07-03 11:00:14.63+00 | 6 | mwc | 82 km SSW of Campo Pesquero el Colorado, Mexico | Con contraparte SSN
+usp000j5hr | 2011-07-26 17:44:20.38+00 | 6 | mww | 73 km SW of Topolobampo, Mexico | Con contraparte SSN
+usp000jh52 | 2012-04-02 17:36:42.06+00 | 6 | mww | 7 km SSW of Santa María Cortijo, Mexico | Con contraparte SSN
+usp000jhr3 | 2012-04-12 07:06:00.57+00 | 6 | mwb | 83 km ENE of San Luis, Mexico | Con contraparte SSN
+usp000jjvz | 2012-05-01 22:43:33.34+00 | 6 | mww | 63 km SW of Puerto Madero, Mexico | Con contraparte SSN
+usb000gda9 | 2013-04-22 01:16:32.84+00 | 6 | mww | 7 km NNE of Guacamayas, Mexico | Con contraparte SSN
+usb000mzqn | 2014-03-02 22:17:14.4+00 | 6 | mww | 98 km SW of Puerto Madero, Mexico | Con contraparte SSN
+usb000qgt2 | 2014-05-10 07:36:01.22+00 | 6 | mww | 6 km W of Nuxco, Mexico | Con contraparte SSN
+us20005li9 | 2016-04-25 07:07:08.6+00 | 6 | mww | 83 km WSW of Puerto Madero, Mexico | Con contraparte SSN
+us10005bxb | 2016-04-27 12:51:19.44+00 | 6 | mww | 75 km WSW of Puerto Madero, Mexico | Con contraparte SSN
+us6000gepm | 2021-12-22 23:22:58.013+00 | 6 | mww | 213 km SW of La Cruz de Loreto, Mexico | Con contraparte SSN
+us6000j8lp | 2022-12-11 14:31:29.051+00 | 6 | mww | 7 km W of Corral Falso, Mexico | Con contraparte SSN
+us6000t99j | 2026-06-30 19:45:39.422+00 | 6 | mww | 75 km SSW of El Progreso, Mexico | Fuera de cobertura SSN
+(464 rows)

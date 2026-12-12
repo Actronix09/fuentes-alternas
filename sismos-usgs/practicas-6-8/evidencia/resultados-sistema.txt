@@ -1,0 +1,46 @@
+Prácticas 6–8 · Proyecto asignado de Sismos
+Base consultada: sismos_dw, volumen local existente.
+Fecha de ejecución: 2026-12-04.
+
+Comando de consulta: docker compose exec -T db psql -U sismos -d sismos_dw -v ON_ERROR_STOP=1 -P pager=off
+Las tres sentencias son SELECT de solo lectura. El ETL ya tenía una carga exitosa; no se recargó ni se eliminó el volumen.
+
+=== S1 · ¿Cuántos sismos coinciden y cuántos están en una sola fuente? ===
+SQL: SELECT * FROM dw.v_resumen_resultado ORDER BY eventos DESC;
+resultado | eventos
+solo_ssn | 30783
+ambas | 18489
+solo_usgs | 5851
+fuera_de_cobertura | 654
+(4 filas)
+
+=== S2 · ¿Qué tan completa es la coincidencia por rango de magnitud? ===
+SQL: SELECT etiqueta, pares, solo_ssn, solo_usgs, pct_ssn_confirmado_por_usgs, pct_usgs_encontrado_en_ssn FROM dw.v_cobertura_rango ORDER BY id_rango;
+etiqueta | pares | solo_ssn | solo_usgs | pct_ssn_confirmado_por_usgs | pct_usgs_encontrado_en_ssn
+M < 4.0 | 4617 | 0 | 2002 | NULL | 69.8
+M 4.0 – 4.4 | 8554 | 29732 | 1957 | 22.3 | 81.4
+M 4.5 – 4.9 | 3829 | 916 | 1078 | 80.7 | 78.0
+M 5.0 – 5.9 | 1230 | 94 | 632 | 92.9 | 66.1
+M 6.0 – 6.9 | 183 | 31 | 178 | 85.5 | 50.7
+M ≥ 7.0 | 76 | 10 | 4 | 88.4 | 95.0
+(6 filas)
+
+=== S3 · ¿Qué estados tienen más sismos SSN M ≥ 4.5 confirmados por USGS? ===
+SQL: SELECT * FROM dw.v_concordancia_estado ORDER BY sismos_ssn DESC LIMIT 15;
+estado | sismos_ssn | confirmados_usgs | pct_confirmado | distancia_media_km | delta_mag_media
+(sin estado / mar) | 2482 | 2103 | 84.7 | 25.2 | -0.13
+Oaxaca | 1573 | 1274 | 81.0 | 27.7 | -0.18
+Guerrero | 940 | 749 | 79.7 | 26.0 | -0.18
+Baja California Sur | 390 | 348 | 89.2 | 19.0 | 0.02
+Jalisco | 343 | 288 | 84.0 | 29.9 | -0.08
+Sinaloa | 175 | 159 | 90.9 | 16.9 | 0.04
+Veracruz | 159 | 131 | 82.4 | 16.7 | -0.20
+Colima | 121 | 104 | 86.0 | 27.2 | -0.14
+Sonora | 112 | 103 | 92.0 | 12.4 | -0.01
+Puebla | 22 | 18 | 81.8 | 17.3 | -0.05
+Tabasco | 17 | 15 | 88.2 | 22.6 | -0.25
+Nayarit | 16 | 14 | 87.5 | 27.8 | -0.15
+San Luis Potosi | 5 | 5 | 100.0 | 32.9 | -0.34
+Durango | 3 | 1 | 33.3 | 51.8 | 0.00
+Mexico | 3 | 1 | 33.3 | 41.4 | -0.17
+(15 filas)
