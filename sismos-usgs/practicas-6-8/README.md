@@ -19,6 +19,7 @@ Sigue el ETL con `docker compose logs -f etl`. El stack aislado de Compose inici
 - [`evidencia/resultados-individuales.txt`](evidencia/resultados-individuales.txt): resultados completos de I1, I2 e I3 en la base local.
 - [`evidencia/resultados-relax.txt`](evidencia/resultados-relax.txt): resultados de ejecutar las expresiones de muestra en RelaX.
 - [`evidencia/estado-compose.txt`](evidencia/estado-compose.txt): estado observado de los servicios locales y log del ETL.
+- [`integridad-almacen.md`](integridad-almacen.md) (secciones 1.7.1 y 1.7.2), [`carga-y-comparacion.sql`](carga-y-comparacion.sql), [`evidencia/resultados-carga.txt`](evidencia/resultados-carga.txt) y [`evidencia/resultados-comparacion.txt`](evidencia/resultados-comparacion.txt): carga repetible, ordenada y todo o nada (con la prueba de `COPY` contra `INSERT`) y comparación de las cifras del almacén con las que reporta el artículo.
 
 ## Estado de la evidencia
 

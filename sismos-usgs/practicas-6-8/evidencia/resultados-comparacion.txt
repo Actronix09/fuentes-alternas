@@ -1,0 +1,59 @@
+# Salida de psql, 2026-12-11, base sismos_dw (contenedor fa-sismos-db). Parte D de practicas-6-8/carga-y-comparacion.sql
+
+== D1. Periodo y tamaño del DW original (artículo: más de 300,000 sismos desde 1900) ==
+ sismos | primera_fecha | ultima_fecha 
+--------+---------------+--------------
+ 319592 | 1900-01-20    | 2025-04-03
+(1 row)
+
+== D2. Magnitudes del DW original ==
+ minima | maxima | promedio | con_m4_o_mas 
+--------+--------+----------+--------------
+    0.3 |    8.2 |     3.58 |        47259
+(1 row)
+
+== D3. Ejemplo del artículo: Jalisco en 2017 (artículo: 47 sismos, magnitud máxima 5.6) ==
+ sismos | magnitud_maxima 
+--------+-----------------
+    670 |             5.6
+(1 row)
+
+== D3b. Mismo ejemplo con umbrales de magnitud (búsqueda del 47) ==
+ magnitud_minima | sismos 
+-----------------+--------
+             3.5 |    416
+               4 |     74
+             4.5 |      4
+               5 |      1
+(4 rows)
+
+== D4. Población afectada que asocia el DW a esos sismos (artículo: alrededor de 5.5 millones) ==
+ poblacion_afectada_por_sismo | nom_ent | pobtot  
+------------------------------+---------+---------
+                      8348151 | Jalisco | 8348151
+(1 row)
+
+== D5. Fechas con un día de menos (fecha local del SSN unida con hora UTC) ==
+ sismos_validados | con_un_dia_de_menos | porcentaje 
+------------------+---------------------+------------
+           315497 |               74927 |       23.7
+(1 row)
+
+== D5b. La misma cifra desde dw.dim_sismo (fuente SSN, fecha_corregida) ==
+ fecha_corregida 
+-----------------
+           74927
+(1 row)
+
+== D5c. Ejemplo: Tehuantepec 2017 (el DW lo fecha el 7 de septiembre) ==
+ fecha_en_el_dw | hora_utc | magnitud |   instante_utc_real    
+----------------+----------+----------+------------------------
+ 2017-09-07     | 04:49:17 |      8.2 | 2017-09-08 04:49:17+00
+(1 row)
+
+== D6. Sismos que el DW trae y que el pipeline descartó por quedar fuera del rectángulo de México ==
+ en_el_dw | en_staging | descartados 
+----------+------------+-------------
+   319592 |     315497 |        4095
+(1 row)
+
