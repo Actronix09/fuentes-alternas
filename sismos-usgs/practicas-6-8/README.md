@@ -28,6 +28,12 @@ Las tres consultas del sistema devolvieron 4, 6 y 15 filas. Las consultas SQL ad
 
 Las tres capturas de RelaX están en `evidencia/` como `i1-relax.png`, `i2-relax.png` e `i3-relax.png`. Sus salidas de muestra también están transcritas en `evidencia/resultados-relax.txt`.
 
-Aún falta que otro integrante clone una copia limpia, ejecute el comando del repositorio y registre en este README la fecha real de la prueba y el SHA del commit probado. Esa verificación entre compañeros no se ha realizado ni se afirma aquí.
+## Prueba en un clon limpio
+
+La corrió el otro integrante en su propia máquina: clonó la rama `practica6-8` en una carpeta nueva, sin volumen previo de la base, y ejecutó el comando de arriba tal cual.
+
+| Fecha | Commit | Quién | Resultado |
+| :-- | :-- | :-- | :-- |
+| 2026-12-11 | [`06598a1`](https://github.com/Actronix09/fuentes-alternas/commit/06598a149045cd55f4646e0d8db941201ca7a41f) | Damas Garnica Adrian | Pasó: `docker compose up -d --build` terminó con código 0 en menos de un minuto; el ETL terminó con código 0 (ambas 18,489 · solo SSN 30,783 · solo USGS 5,851 · fuera de cobertura 706); la página (8091) y el original (8094) respondieron 200; el DW original quedó con 319,592 sismos y 196,576 hechos; `integridad-almacen.sql` dio la misma salida que `evidencia/resultados-integridad.txt`. |
 
 Esta rama contiene solo material de Sismos. No se hicieron cambios a Comandas, Agua CDMX ni Obras.
