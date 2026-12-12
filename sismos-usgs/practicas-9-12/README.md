@@ -11,21 +11,20 @@ cd sismos-usgs
 docker compose up -d --build
 ```
 
-La carpeta de prácticas 6–8 sigue en su rama hasta que termine la validación de tu compañero y se integre su PR. Esta rama usa el esquema Sismos que ya está en `main`; no copia ni duplica los archivos de 6–8.
+Las Prácticas 6–8 ya están en `main` (PR #3), igual que esta carpeta (PR #4).
 
 ## Avance de Sismos
 
-- [x] Rama `practica9-12` creada desde `main` y publicada en origin.
-- [x] Borrador de cinco consultas TRC, incluyendo `EXISTS`, `NOT EXISTS`, DRC y división.
-- [ ] Capturas de RelaX y comparación de filas con PostgreSQL.
-- [ ] Tres consultas analíticas con ventanas y comparación con el tablero.
-- [ ] Migraciones numeradas para disparadores y procedimientos de Sismos.
-- [ ] Evidencia de procedimientos, disparadores e integración.
+Sobre el proyecto asignado, el enunciado de las Prácticas 9 a 12 solo pide el **ejercicio 3.4**. Lo demás (cálculo, disparadores y procedimientos) se pide sobre el proyecto propio, el Sistema de Comandas, y está en [BD-Sistema-de-Comandas](https://github.com/Actronix09/BD-Sistema-de-Comandas).
+
+- [x] Ejercicio 3.4: tres consultas analíticas agrupadas por dimensión, con funciones de ventana y comparación con el tablero ([`analiticas.md`](analiticas.md), [`consultas/analiticas.sql`](consultas/analiticas.sql), [`evidencia/resultados-analiticas.txt`](evidencia/resultados-analiticas.txt)).
+- [x] Extra: cinco consultas en cálculo relacional de tuplas sobre Sismos, con `EXISTS`, `NOT EXISTS`, DRC y división ([`calculo.md`](calculo.md)). No las pide el enunciado sobre el proyecto asignado, así que no llevan capturas de RelaX.
 
 ## Archivos
 
 - `calculo.md`: cinco preguntas Sismos, fórmulas TRC, SQL y traducciones requeridas.
+- `analiticas.md` y `consultas/analiticas.sql`: el ejercicio 3.4.
 - `relax/README.md`: relaciones y columnas para preparar el grupo de RelaX.
 - `evidencia/`: salidas y capturas cuando se validen contra una instancia reproducible.
 
-Los conteos de `calculo.md` son una primera lectura de la base local cargada; las salidas completas y las capturas quedan pendientes de guardar.
+Los conteos de `calculo.md` son una lectura de la base local cargada, con su salida en `evidencia/resultados-calculo.txt`.

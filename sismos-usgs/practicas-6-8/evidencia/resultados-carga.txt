@@ -1,0 +1,105 @@
+# Salida de psql, 2026-12-11, base sismos_dw (contenedor fa-sismos-db). Partes A, B y C de practicas-6-8/carga-y-comparacion.sql
+
+== A1. Staging (renglones reales con count) ==
+           tabla           | renglones 
+---------------------------+-----------
+ staging.ssn_evento        |    315497
+ staging.usgs_evento       |     25045
+ staging.usgs_norteamerica |     14041
+(3 rows)
+
+== A2. Esquema dw ==
+         tabla         | renglones 
+-----------------------+-----------
+ dw.dim_fuente         |         2
+ dw.dim_rango_magnitud |         6
+ dw.dim_tiempo         |     17096
+ dw.fact_cruce_sismo   |    114948
+ dw.dim_sismo          |    340542
+(5 rows)
+
+== A3. Esquema public (DW original y extensión) ==
+               tabla                | renglones 
+------------------------------------+-----------
+ public.dim_economia                |        32
+ public.dim_zonas                   |        32
+ public.dim_fuente_sismo            |         2
+ public.fact_cruce_usgs             |     97431
+ public.fact_impacto_sismos_imputed |    196576
+ public.dim_tiempo                  |    319592
+ public.dim_sismos                  |    319592
+(7 rows)
+
+== A4. Bitácora: etl.ejecucion (una fila por corrida) ==
+ id_ejecucion |       inicio        |         fin         |    duracion     | estado |                                  mensaje                                   
+--------------+---------------------+---------------------+-----------------+--------+----------------------------------------------------------------------------
+            1 | 2026-10-22 12:35:00 | 2026-10-22 12:35:19 | 00:00:18.666449 | ok     | ambas: 18,489, fuera_de_cobertura: 654, solo_ssn: 30,783, solo_usgs: 5,851
+            2 | 2026-10-23 21:29:45 | 2026-10-23 21:30:10 | 00:00:24.90169  | ok     | ambas: 18,489, fuera_de_cobertura: 654, solo_ssn: 30,783, solo_usgs: 5,851
+            3 | 2026-10-27 19:44:52 | 2026-10-27 19:45:22 | 00:00:29.710657 | ok     | ambas: 18,489, fuera_de_cobertura: 658, solo_ssn: 30,783, solo_usgs: 5,851
+            4 | 2026-12-11 08:46:51 | 2026-12-11 08:47:16 | 00:00:24.345392 | ok     | ambas: 18,489, fuera_de_cobertura: 705, solo_ssn: 30,783, solo_usgs: 5,851
+(4 rows)
+
+== A5. Bitácora: etl.bitacora de la última corrida ok ==
+      fase      |                                    paso                                    | registros |                               detalle                               
+----------------+----------------------------------------------------------------------------+-----------+---------------------------------------------------------------------
+ extraccion     | USGS ComCat: bloques descargados o tomados de caché                        |        46 | 1 consultas de conteo, 0 periodos divididos por el límite de 20,000
+ extraccion     | SSN: dim_sismos, dim_tiempo y fact_impacto_sismos_imputed del DW del paper |         3 | commit 8569667 de gabrielhuav/Seismic-Data-Visualization-System
+ validacion     | USGS: registros leídos                                                     |     25047 | 
+ validacion     | USGS descartados: duplicado entre bloques                                  |         0 | 
+ validacion     | USGS descartados: no es sismo (cantera, explosión…)                        |         2 | 
+ validacion     | USGS descartados: sin magnitud o sin fecha                                 |         0 | 
+ validacion     | USGS descartados: fuera del rectángulo de México                           |         0 | 
+ validacion     | USGS: registros válidos                                                    |     25045 | 
+ validacion     | SSN: registros leídos                                                      |    319592 | 319,592 registros de tiempo; 0 líneas no reconocidas
+ validacion     | SSN descartados: sin fecha u hora                                          |         0 | 
+ validacion     | SSN descartados: sin magnitud o coordenadas                                |         0 | 
+ validacion     | SSN descartados: fuera del rectángulo de México                            |      4095 | 
+ validacion     | SSN: registros válidos                                                     |    315497 | 
+ validacion     | SSN: fecha reconstruida en UTC (el DW une fecha local con hora UTC)        |     74927 | 23.7 % de los sismos quedaban con un día de menos
+ carga          | COPY staging.usgs_evento                                                   |     25045 | 
+ carga          | COPY staging.ssn_evento                                                    |    315497 | 
+ transformacion | Poblar dw.dim_tiempo                                                       |     17096 | 
+ transformacion | Poblar dw.dim_sismo                                                        |    340542 | 
+ transformacion | Emparejamiento (dw_original) → ambas                                       |     14084 | 
+ transformacion | Emparejamiento (dw_original) → fuera_de_cobertura                          |       705 | 
+ transformacion | Emparejamiento (dw_original) → solo_ssn                                    |     34075 | 
+ transformacion | Emparejamiento (dw_original) → solo_usgs                                   |     10256 | 
+ transformacion | Emparejamiento (corregida) → ambas                                         |     18489 | 
+ transformacion | Emparejamiento (corregida) → fuera_de_cobertura                            |       705 | 
+ transformacion | Emparejamiento (corregida) → solo_ssn                                      |     30783 | 
+ transformacion | Emparejamiento (corregida) → solo_usgs                                     |      5851 | 
+ transformacion | Integrar el cruce al DW original public.fact_cruce_usgs                    |     97431 | 
+(27 rows)
+
+== B. COPY contra INSERT por renglón, dentro de BEGIN ... ROLLBACK ==
+-- (a) COPY FROM STDIN de 10,000 filas (\timing de psql y reloj del servidor)
+Time: 20.502 ms
+ filas_tras_copy | copy_ms 
+-----------------+---------
+           10000 |    20.7
+(1 row)
+
+-- (b) 10,000 INSERT, uno por renglón (un solo reloj para todo el script)
+ filas_tras_insert | insert_ms 
+-------------------+-----------
+             10000 |     249.7
+(1 row)
+
+ tabla_temporal_despues_del_rollback 
+-------------------------------------
+ 
+(1 row)
+
+== C. COPY con una fila inválida (la tercera) a una tabla TEMP ==
+ERROR:  invalid input syntax for type double precision: "abc"
+CONTEXT:  COPY prueba_todo_o_nada, line 3, column magnitud: "abc"
+ filas_en_la_tabla_despues_del_error 
+-------------------------------------
+                                   0
+(1 row)
+
+ tabla_temporal_despues_del_rollback 
+-------------------------------------
+ 
+(1 row)
+
